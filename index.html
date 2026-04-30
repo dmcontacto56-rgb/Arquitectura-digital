@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta MSP · Arquitecto Digital · 30/60/90 días</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0A0C10;
+  --ink-2: #13161E;
+  --ink-3: #1C202C;
+  --border: #272B3A;
+  --muted: #525870;
+  --text: #BFC4D4;
+  --light: #E4E7F0;
+  --white: #F2F4FA;
+  --red: #E8473F;
+  --red-soft: rgba(232,71,63,0.10);
+  --amber: #E8A23F;
+  --amber-soft: rgba(232,162,63,0.10);
+  --blue: #3B82F6;
+  --blue-soft: rgba(59,130,246,0.10);
+  --teal: #2EC4A9;
+  --teal-soft: rgba(46,196,169,0.10);
+  --purple: #8B5CF6;
+  --purple-soft: rgba(139,92,246,0.10);
+  --green: #22C55E;
+  --green-soft: rgba(34,197,94,0.10);
+  --ms: #0078D4;
+  --ms-soft: rgba(0,120,212,0.10);
+  --orange: #F97316;
+  --orange-soft: rgba(249,115,22,0.10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ─── NAV ─── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,12,16,0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 28px; height: 50px;
+  overflow-x: auto; gap: 0;
+}
+.nav-brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px; font-weight: 800;
+  color: var(--white); white-space: nowrap;
+  margin-right: 20px; padding-right: 20px;
+  border-right: 1px solid var(--border);
+  letter-spacing: .04em;
+}
+.nav-link {
+  font-size: 11.5px; font-weight: 500;
+  color: var(--muted); white-space: nowrap;
+  padding: 0 13px; height: 50px;
+  display: flex; align-items: center;
+  text-decoration: none; border-bottom: 2px solid transparent;
+  transition: all .18s; cursor: pointer; letter-spacing: .01em;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link.active { color: var(--white); border-bottom-color: var(--teal); }
+
+/* ─── SECTIONS ─── */
+.section { display: none; padding: 36px 28px 60px; max-width: 1120px; margin: 0 auto; }
+.section.active { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ─── HERO ─── */
+.hero {
+  border: 1px solid var(--border); border-radius: 16px;
+  padding: 40px 44px; background: var(--ink-2);
+  margin-bottom: 28px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 85% 40%, rgba(46,196,169,0.07) 0%, transparent 55%),
+              radial-gradient(ellipse at 15% 80%, rgba(59,130,246,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-tag {
+  font-family: 'DM Mono', monospace; font-size: 10.5px; font-weight: 500;
+  color: var(--teal); letter-spacing: .14em; text-transform: uppercase;
+  margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+}
+.hero-tag::before { content: ''; width: 24px; height: 1px; background: var(--teal); }
+.hero-title {
+  font-family: 'Syne', sans-serif; font-size: 34px; font-weight: 800;
+  color: var(--white); line-height: 1.12; margin-bottom: 12px;
+}
+.hero-sub { font-size: 14px; color: var(--muted); max-width: 620px; margin-bottom: 26px; line-height: 1.7; }
+.hero-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+.hpill {
+  font-size: 11px; font-weight: 500; padding: 4px 11px;
+  border-radius: 20px; border: 1px solid; letter-spacing: .02em;
+}
+.hpill-blue { color: var(--blue); border-color: rgba(59,130,246,0.35); background: var(--blue-soft); }
+.hpill-red { color: var(--red); border-color: rgba(232,71,63,0.35); background: var(--red-soft); }
+.hpill-teal { color: var(--teal); border-color: rgba(46,196,169,0.35); background: var(--teal-soft); }
+.hpill-purple { color: var(--purple); border-color: rgba(139,92,246,0.35); background: var(--purple-soft); }
+.hpill-ms { color: var(--ms); border-color: rgba(0,120,212,0.35); background: var(--ms-soft); }
+.hpill-amber { color: var(--amber); border-color: rgba(232,162,63,0.35); background: var(--amber-soft); }
+
+/* ─── GRIDS ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 22px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 22px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-bottom: 22px; }
+
+/* ─── CARDS ─── */
+.card {
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--ink-2); padding: 20px;
+}
+.card-sm { padding: 14px 16px; }
+.card-label {
+  font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: 7px;
+}
+.card-value {
+  font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700;
+  color: var(--white); line-height: 1; margin-bottom: 4px;
+}
+.card-sub { font-size: 11px; color: var(--muted); }
+
+/* ─── SECTION TITLE ─── */
+.stitle {
+  font-family: 'Syne', sans-serif; font-size: 10.5px; font-weight: 700;
+  color: var(--muted); letter-spacing: .1em; text-transform: uppercase;
+  margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+}
+.stitle::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ─── MONTH HEADER ─── */
+.month-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 26px; gap: 20px;
+}
+.month-badge {
+  font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 4px; margin-bottom: 10px; display: inline-block;
+}
+.month-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); line-height: 1.2; }
+.month-desc { font-size: 13px; color: var(--muted); margin-top: 6px; max-width: 500px; }
+.month-kpis { display: flex; gap: 20px; flex-wrap: wrap; }
+.mkpi { text-align: right; }
+.mkpi-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; }
+.mkpi-lbl { font-size: 10px; color: var(--muted); letter-spacing: .04em; }
+
+/* ─── FLOW DIAGRAM ─── */
+.flow-container {
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--ink-2); padding: 22px;
+  margin-bottom: 22px; overflow-x: auto;
+}
+.flow-title {
+  font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
+}
+.flow-row { display: flex; align-items: center; gap: 0; margin-bottom: 12px; flex-wrap: nowrap; min-width: max-content; }
+.fn { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 88px; max-width: 105px; }
+.fn-box {
+  border: 1px solid var(--border); border-radius: 8px; padding: 9px 7px;
+  background: var(--ink-3); width: 100%; transition: border-color .2s;
+}
+.fn-box:hover { border-color: var(--teal); }
+.fn-icon { font-size: 15px; margin-bottom: 3px; display: block; }
+.fn-name { font-size: 10.5px; font-weight: 500; color: var(--white); line-height: 1.2; }
+.fn-sub { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+.fn-box.blue { border-color: rgba(59,130,246,0.4); background: var(--blue-soft); }
+.fn-box.red { border-color: rgba(232,71,63,0.4); background: var(--red-soft); }
+.fn-box.teal { border-color: rgba(46,196,169,0.4); background: var(--teal-soft); }
+.fn-box.purple { border-color: rgba(139,92,246,0.4); background: var(--purple-soft); }
+.fn-box.amber { border-color: rgba(232,162,63,0.4); background: var(--amber-soft); }
+.fn-box.green { border-color: rgba(34,197,94,0.4); background: var(--green-soft); }
+.fn-box.ms { border-color: rgba(0,120,212,0.4); background: var(--ms-soft); }
+.fn-box.orange { border-color: rgba(249,115,22,0.4); background: var(--orange-soft); }
+.fa { padding: 0 5px; color: var(--muted); font-size: 13px; flex-shrink: 0; }
+
+/* ─── TOOL CARDS ─── */
+.tool-section { margin-bottom: 30px; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px,1fr)); gap: 11px; }
+.tool-card {
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--ink-2); padding: 17px 19px;
+  transition: border-color .2s;
+}
+.tool-card:hover { border-color: rgba(46,196,169,0.4); }
+.tc-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 9px; gap: 8px; }
+.tc-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); }
+.tc-badge {
+  font-size: 10px; font-weight: 500; padding: 3px 7px; border-radius: 4px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tc-role { font-size: 12px; font-weight: 500; margin-bottom: 7px; }
+.tc-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 9px; }
+.tc-use { margin-bottom: 9px; }
+.tc-use-title {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+}
+.tc-use li {
+  font-size: 11px; color: var(--text); padding: 3px 0;
+  list-style: none; display: flex; gap: 6px;
+}
+.tc-use li::before { content: '→'; color: var(--muted); flex-shrink: 0; }
+.tc-real { border-top: 1px solid var(--border); padding-top: 9px; margin-top: 7px; }
+.tc-real-title {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px;
+}
+.tc-real-text { font-size: 11px; color: var(--muted); font-style: italic; line-height: 1.5; }
+.tc-cost { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; margin-top: 7px; }
+
+/* ─── TASK LIST ─── */
+.task-list { list-style: none; }
+.task-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.task-item:last-child { border-bottom: none; }
+.task-num { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); padding-top: 2px; flex-shrink: 0; width: 20px; }
+.task-content { flex: 1; }
+.task-title { font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 3px; }
+.task-desc { font-size: 11px; color: var(--muted); }
+.task-tag { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+
+/* ─── NOTE BOX ─── */
+.note { border-radius: 8px; padding: 12px 16px; font-size: 12px; margin-bottom: 16px; line-height: 1.65; }
+.note-blue { background: var(--blue-soft); border-left: 3px solid var(--blue); color: var(--text); }
+.note-teal { background: var(--teal-soft); border-left: 3px solid var(--teal); color: var(--text); }
+.note-amber { background: var(--amber-soft); border-left: 3px solid var(--amber); color: var(--text); }
+.note-purple { background: var(--purple-soft); border-left: 3px solid var(--purple); color: var(--text); }
+.note-red { background: var(--red-soft); border-left: 3px solid var(--red); color: var(--text); }
+
+/* ─── COMPARE ─── */
+.compare-row { display: flex; gap: 12px; margin-bottom: 8px; align-items: flex-start; }
+.compare-tool { font-size: 12px; font-weight: 500; color: var(--white); width: 150px; flex-shrink: 0; padding-top: 2px; }
+.compare-role { font-size: 12px; color: var(--muted); flex: 1; }
+.compare-badge { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 3px; flex-shrink: 0; align-self: flex-start; }
+
+/* ─── CREATIVE FLOW ─── */
+.creative-step { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.creative-step:last-child { border-bottom: none; }
+.cs-num { font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 500; color: var(--border); flex-shrink: 0; width: 32px; line-height: 1.2; }
+.cs-content { flex: 1; }
+.cs-title { font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 3px; }
+.cs-tool { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.cs-desc { font-size: 11px; color: var(--muted); }
+
+/* ─── KPI TABLE ─── */
+.kpi-table { width: 100%; border-collapse: collapse; }
+.kpi-table th {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border);
+}
+.kpi-table td { font-size: 12px; padding: 9px 12px; border-bottom: 1px solid rgba(39,43,58,0.7); vertical-align: top; }
+.kpi-table tr:last-child td { border-bottom: none; }
+.kpi-table tr:hover td { background: rgba(255,255,255,0.015); }
+.kpi-metric { font-weight: 500; color: var(--white); }
+.kpi-target { font-weight: 600; color: var(--teal); }
+
+/* ─── NO-OVERLAP TAG ─── */
+.no-overlap {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 500;
+  color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(46,196,169,0.3);
+  padding: 2px 8px; border-radius: 12px; margin-top: 4px;
+}
+.no-overlap::before { content: '✓'; }
+
+/* ─── COLOR BADGES ─── */
+.b-red { background: var(--red-soft); color: var(--red); }
+.b-amber { background: var(--amber-soft); color: var(--amber); }
+.b-green { background: var(--green-soft); color: var(--green); }
+.b-blue { background: var(--blue-soft); color: var(--blue); }
+.b-purple { background: var(--purple-soft); color: var(--purple); }
+.b-teal { background: var(--teal-soft); color: var(--teal); }
+.b-ms { background: var(--ms-soft); color: var(--ms); }
+.b-gray { background: rgba(90,95,115,0.12); color: var(--muted); }
+.b-orange { background: var(--orange-soft); color: var(--orange); }
+
+/* ─── DIVIDER ─── */
+.divider { height: 1px; background: var(--border); margin: 22px 0; }
+
+/* ─── ROADMAP ─── */
+.rm-phase { margin-bottom: 40px; }
+.rm-phase-head {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 18px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--border);
+}
+.rm-phase-num { font-family: 'Syne', sans-serif; font-size: 42px; font-weight: 800; line-height: 1; flex-shrink: 0; }
+.rm-phase-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.rm-phase-title { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700; color: var(--white); line-height: 1.2; }
+.rm-phase-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.rm-weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 18px; }
+.rm-week { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--ink-2); }
+.rm-week-head { padding: 8px 12px; font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+.rm-week-body { padding: 10px 12px; }
+.rm-week-item { font-size: 11px; color: var(--text); padding: 4px 0; border-bottom: 1px solid rgba(39,43,58,0.5); display: flex; gap: 7px; align-items: flex-start; line-height: 1.4; }
+.rm-week-item:last-child { border-bottom: none; }
+.rm-week-item-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+.creative-strip { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+.cs-strip-head { display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-bottom: 1px solid var(--border); font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.cs-strip-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px,1fr)); gap: 0; }
+.cs-strip-item { padding: 11px 15px; border-right: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+.cs-strip-item:last-child { border-right: none; }
+.cs-strip-tool { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; margin-bottom: 3px; }
+.cs-strip-desc { font-size: 11px; color: var(--text); line-height: 1.4; }
+
+.milestones { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-bottom: 14px; }
+.milestone { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; background: var(--ink-2); }
+.ms-icon { font-size: 17px; margin-bottom: 5px; display: block; }
+.ms-val { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 3px; }
+.ms-lbl { font-size: 11px; color: var(--muted); }
+
+.phase-arrow { text-align: center; padding: 6px 0 14px; font-size: 18px; color: var(--border); }
+
+.stack-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.stack-pill { font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border); background: var(--ink-3); color: var(--text); display: flex; align-items: center; gap: 5px; }
+.stack-pill.new-pill { border-color: rgba(46,196,169,0.45); background: var(--teal-soft); color: var(--teal); }
+.stack-pill .sp-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+/* ─── DASHBOARD ─── */
+.dash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 14px; }
+.dash-kpi-card {
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--ink-2); padding: 16px 18px;
+  position: relative; overflow: hidden;
+}
+.dash-kpi-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--accent-color, var(--teal));
+}
+.dkc-source { font-family: 'DM Mono', monospace; font-size: 9.5px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.dkc-val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); line-height: 1; margin-bottom: 4px; }
+.dkc-label { font-size: 11.5px; font-weight: 500; margin-bottom: 3px; }
+.dkc-sub { font-size: 10.5px; color: var(--muted); }
+.dkc-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px; margin-top: 6px; }
+
+.dash-section-label {
+  font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); margin: 16px 0 8px; display: flex; align-items: center; gap: 8px;
+}
+.dash-section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.dash-full-row {
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--ink-2); padding: 14px 18px;
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 8px;
+}
+.dfr-icon { font-size: 18px; flex-shrink: 0; }
+.dfr-label { font-size: 12px; font-weight: 500; color: var(--white); flex: 1; }
+.dfr-sub { font-size: 11px; color: var(--muted); }
+.dfr-val { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
+.dfr-source { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); white-space: nowrap; }
+
+/* ─── METRICS SECTION ─── */
+.metric-big-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-bottom: 18px; }
+.metric-big-card {
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--ink-2); padding: 20px 22px;
+}
+.mbc-month { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; }
+.mbc-row { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-bottom: 1px solid rgba(39,43,58,0.6); }
+.mbc-row:last-child { border-bottom: none; }
+.mbc-name { font-size: 12px; color: var(--text); }
+.mbc-val { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; }
+.mbc-note { font-size: 10px; color: var(--muted); }
+
+.sql-projection-bar {
+  display: flex; align-items: stretch; height: 56px;
+  border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  margin-bottom: 14px;
+}
+.spb-segment { display: flex; flex-direction: column; justify-content: center; padding: 0 14px; }
+.spb-label { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+.spb-val { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; margin-top: 2px; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">MSP · Arquitecto Digital</div>
+  <a class="nav-link active" onclick="show('resumen',this)">Resumen</a>
+  <a class="nav-link" onclick="show('mes1',this)">Mes 1 · Fundación</a>
+  <a class="nav-link" onclick="show('mes2',this)">Mes 2 · Automatización</a>
+  <a class="nav-link" onclick="show('mes3',this)">Mes 3 · Escala</a>
+  <a class="nav-link" onclick="show('herramientas',this)">Herramientas</a>
+  <a class="nav-link" onclick="show('metricas',this)">Métricas Clave</a>
+  <a class="nav-link" onclick="show('dashboard',this)">Dashboard Power BI</a>
+  <a class="nav-link" onclick="show('roadmap',this)">Roadmap 30/60/90</a>
+</nav>
+
+<!-- ═══════════════ RESUMEN ═══════════════ -->
+<section id="resumen" class="section active">
+  <div class="hero">
+    <div class="hero-tag">Propuesta estratégica · MSP · 30/60/90 días</div>
+    <div class="hero-title">Arquitecto Digital<br>para generación de SQL</div>
+    <div class="hero-sub">Generar leads calificados (SQL) para Acronis, 3CX, Microsoft 365 y Fortinet. Convertirlos en clientes. Escalar sin contratar agencia ni equipo creativo. Todo complementando el ecosistema Microsoft 365 que ya tienen.</div>
+    <div class="hero-pills">
+      <span class="hpill hpill-red">Meta · Google · LinkedIn Ads</span>
+      <span class="hpill hpill-ms">Dynamics · Copilot · Power Automate · Power BI</span>
+      <span class="hpill hpill-purple">Make · Claude API (Open Claw)</span>
+      <span class="hpill hpill-amber">Segment · GA4 · Supermetrics</span>
+      <span class="hpill hpill-teal">HeyGen · Midjourney · ElevenLabs · Bannerbear</span>
+      <span class="hpill hpill-blue">PhantomBuster · Clay · Apify (web scraping)</span>
+    </div>
+  </div>
+
+  <div class="stitle">Objetivos reales a 90 días</div>
+  <div class="grid-4" style="margin-bottom:28px;">
+    <div class="card card-sm">
+      <div class="card-label" style="color:var(--teal);">SQL generados</div>
+      <div class="card-value" style="color:var(--teal);">100–130</div>
+      <div class="card-sub">Inbound ads + outbound scraping combinado</div>
+    </div>
+    <div class="card card-sm">
+      <div class="card-label" style="color:var(--blue);">ROAS objetivo</div>
+      <div class="card-value" style="color:var(--blue);">≥ 3x</div>
+      <div class="card-sub">Mes 3 · datos reales de CAPI server-side</div>
+    </div>
+    <div class="card card-sm">
+      <div class="card-label" style="color:var(--amber);">Velocidad de contacto</div>
+      <div class="card-value" style="color:var(--amber);">&lt; 5 min</div>
+      <div class="card-sub">vs 24+ horas sin automatización</div>
+    </div>
+    <div class="card card-sm">
+      <div class="card-label" style="color:var(--purple);">Creativos producidos</div>
+      <div class="card-value" style="color:var(--purple);">35+</div>
+      <div class="card-sub">Sets de imagen + video. Sin diseñador. Sin agencia.</div>
+    </div>
+  </div>
+
+  <div class="note note-teal" style="margin-bottom:22px;">
+    <strong>¿Cuántos SQL realmente va a generar esta estrategia?</strong> Con un presupuesto de pauta de $30K MXN en mes 1 y CPL promedio de $450–700 MXN para B2B tech en México, se generan 42–66 leads brutos. Claude los califica: históricamente el 40–55% son SQL reales. Eso es 17–36 SQL del canal inbound solo en el primer mes. En mes 3, con scraping activo (PhantomBuster: 50 prospectos/semana → Clay enriquece → Claude filtra: ~30% SQL = 60 SQL outbound/mes) y pauta en $53K MXN, el ecosistema genera entre 80 y 130 SQL calificados. Los primeros cierres B2B para un MSP toman 30–60 días adicionales de ciclo de venta, con ticket promedio de $20,000–$80,000 MXN/mes por cliente.
+  </div>
+
+  <div class="stitle">Stack sin empalmes — Microsoft 365 como base · herramientas externas como complemento</div>
+  <div class="card" style="margin-bottom:22px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+      <div style="padding:0 22px 0 0;border-right:1px solid var(--border);">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ms);margin-bottom:12px;">Ya incluido en M365 — sin costo extra</div>
+        <div class="compare-row" style="padding-top:0;margin-top:0;">
+          <div class="compare-tool" style="color:var(--ms);">Microsoft Copilot</div>
+          <div class="compare-role">Productividad interna: Outlook, Teams, Word, Excel. Drafts de propuestas.</div>
+          <div class="compare-badge b-ms">Ya incluido</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-tool" style="color:var(--ms);">Power Automate</div>
+          <div class="compare-role">Flujos internos Microsoft: Dynamics → Teams → Outlook. Alertas de SQL.</div>
+          <div class="compare-badge b-ms">Ya incluido</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-tool" style="color:var(--ms);">Dynamics Sales</div>
+          <div class="compare-role">CRM principal. Pipeline SQL. DM sequences LinkedIn. Nurturing email.</div>
+          <div class="compare-badge b-ms">Ya incluido</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-tool" style="color:var(--ms);">Power BI</div>
+          <div class="compare-role">Dashboard de métricas ads + leads. Integrado con Supermetrics.</div>
+          <div class="compare-badge b-ms">Ya incluido</div>
+        </div>
+        <div class="compare-row" style="border-bottom:none;padding-bottom:0;">
+          <div class="compare-tool" style="color:var(--ms);">MS Clarity</div>
+          <div class="compare-role">Heatmaps y grabaciones de sesión en landing pages. Gratis Microsoft.</div>
+          <div class="compare-badge b-ms">Ya incluido</div>
+        </div>
+      </div>
+      <div style="padding:0 0 0 22px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:12px;">Herramientas externas — complemento al stack M365</div>
+        <div class="compare-row" style="padding-top:0;margin-top:0;">
+          <div class="compare-tool" style="color:var(--blue);">Make (Integromat)</div>
+          <div class="compare-role">Orquestador de APIs externas: Meta, LinkedIn, Claude, WA, HeyGen, Bannerbear, Scrapers.</div>
+          <div class="compare-badge b-blue">$980 MXN</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-tool" style="color:var(--purple);">Claude API · Open Claw</div>
+          <div class="compare-role">IA en flujos Make: scoring leads, mensajes WA, scripts video. No toca M365.</div>
+          <div class="compare-badge b-purple">$400 MXN</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-tool" style="color:var(--amber);">Segment CDP</div>
+          <div class="compare-role">Hub server-side: 1 evento → Meta CAPI + Google + GA4 + Dynamics. CAPI ≥80%.</div>
+          <div class="compare-badge b-amber">$2,400 MXN</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-tool" style="color:var(--amber);">Supermetrics</div>
+          <div class="compare-role">Conector nativo Meta + Google + LinkedIn → Power BI en tiempo real.</div>
+          <div class="compare-badge b-amber">$1,800 MXN</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-tool" style="color:var(--teal);">PhantomBuster + Clay</div>
+          <div class="compare-role">Web scraping LinkedIn (CISOs/IT Dirs) + enriquecimiento cargo/email/tech stack.</div>
+          <div class="compare-badge b-teal">$1,060 MXN</div>
+        </div>
+        <div class="compare-row" style="border-bottom:none;padding-bottom:0;">
+          <div class="compare-tool" style="color:var(--teal);">Apify</div>
+          <div class="compare-role">Scraping de CompraNet, OCC/Indeed, directorios Canacintra, CMIC para prospección.</div>
+          <div class="compare-badge b-teal">$400 MXN</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Inversión mensual estimada (MXN)</div>
+  <div class="grid-2">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);margin-bottom:14px;">Herramientas digitales</div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--teal);">Copilot, Dynamics, PA, Clarity, Power BI</span><span style="color:var(--teal);">Incluido M365</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">Segment (CDP server-side)</span><span>$2,400</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">Supermetrics (Ads → Power BI nativo)</span><span>$1,800</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">Make Pro (orquestador externo)</span><span>$980</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">Bannerbear (formatos automáticos)</span><span>$980</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">Claude Pro (Open Claw API)</span><span>$400</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">Midjourney (imagen para ads)</span><span>$600</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">HeyGen + ElevenLabs (video IA)</span><span>$1,020</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">Runway ML (B-roll IA)</span><span>$400</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">Captions.ai + Adobe CC</span><span>$1,600</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">PhantomBuster + Clay (web scraping)</span><span>$1,060</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">Apify (directorios + licitaciones)</span><span>$400</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">WhatsApp Cloud API</span><span>~$800</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:10px 0 4px;border-top:1px solid var(--border);margin-top:6px;color:var(--white);"><span>Total herramientas / mes</span><span style="color:var(--teal);">$12,440 MXN</span></div>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);margin-bottom:14px;">Pauta publicitaria mensual</div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">Meta Ads (Lead + Video + Retargeting)</span><span>$20,000</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--muted);">Google Ads (Search + PMax)</span><span>$18,000</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;"><span style="color:var(--muted);">LinkedIn Ads (CIO / CISO / IT Director)</span><span>$15,000</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:10px 0 4px;border-top:1px solid var(--border);margin-top:6px;color:var(--white);"><span>Total pauta</span><span style="color:var(--blue);">$53,000 MXN</span></div>
+      <div style="height:1px;background:var(--border);margin:10px 0;"></div>
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;color:var(--white);padding:4px 0;"><span>Total operación / mes (escala)</span><span style="color:var(--blue);">$65,440 MXN</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;"><span style="color:var(--muted);">Hardware one-time (workstation)</span><span>$30,000–$43,000 MXN</span></div>
+      <div class="note note-teal" style="margin-top:12px;margin-bottom:0;">Mes 1: pauta reducida $30,000 MXN para validar el ecosistema. Escala a $53,000 en mes 3 con datos reales de CAPI y creativos optimizados.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MES 1 ═══════════════ -->
+<section id="mes1" class="section">
+  <div class="month-header">
+    <div>
+      <div class="month-badge" style="background:var(--blue-soft);color:var(--blue);">Días 1–30</div>
+      <div class="month-title">Mes 1 · Fundación y<br>primeros SQL</div>
+      <div class="month-desc">Instalación del stack de medición, primeras campañas activas, <strong>creativos desde el día 1</strong> con IA, y el primer SQL entrando a Dynamics antes de terminar la semana 2.</div>
+    </div>
+    <div class="month-kpis">
+      <div class="mkpi"><div class="mkpi-val" style="color:var(--blue);">$30,000</div><div class="mkpi-lbl">MXN pauta mes 1</div></div>
+      <div class="mkpi"><div class="mkpi-val" style="color:var(--teal);">17–36</div><div class="mkpi-lbl">SQL proyectados mes 1</div></div>
+    </div>
+  </div>
+
+  <div class="stitle">Flujo del ecosistema — Mes 1</div>
+  <div class="flow-container">
+    <div class="flow-title">Cómo funciona todo junto desde el día 1</div>
+    <div style="margin-bottom:4px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;">CAPA DE CAPTACIÓN</div>
+    <div class="flow-row" style="margin-bottom:16px;">
+      <div class="fn"><div class="fn-box red"><span class="fn-icon">📣</span><div class="fn-name">Meta Ads</div><div class="fn-sub">Lead Ads Acronis/Fortinet</div></div></div>
+      <div class="fa">+</div>
+      <div class="fn"><div class="fn-box red"><span class="fn-icon">🔍</span><div class="fn-name">Google Ads</div><div class="fn-sub">Search ciberseguridad</div></div></div>
+      <div class="fa">+</div>
+      <div class="fn"><div class="fn-box blue"><span class="fn-icon">💼</span><div class="fn-name">LinkedIn Ads</div><div class="fn-sub">CIO · CISO · IT Dir.</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box amber"><span class="fn-icon">⚡</span><div class="fn-name">Segment CDP</div><div class="fn-sub">Señal server-side unificada</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box red"><span class="fn-icon">🎯</span><div class="fn-name">Meta CAPI</div><div class="fn-sub">Match rate ≥80%</div></div></div>
+      <div class="fa">+</div>
+      <div class="fn"><div class="fn-box blue"><span class="fn-icon">📊</span><div class="fn-name">GA4 + GTM</div><div class="fn-sub">Eventos de conversión</div></div></div>
+    </div>
+    <div style="margin-bottom:4px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;">CAPA DE AUTOMATIZACIÓN · FLUJO DEL LEAD</div>
+    <div class="flow-row" style="margin-bottom:16px;">
+      <div class="fn"><div class="fn-box amber"><span class="fn-icon">📋</span><div class="fn-name">Lead Form</div><div class="fn-sub">Landing page MSP</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box blue"><span class="fn-icon">⚙️</span><div class="fn-name">Make</div><div class="fn-sub">Webhook recibido</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box purple"><span class="fn-icon">🧠</span><div class="fn-name">Claude API</div><div class="fn-sub">Score + mensaje WA JSON</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box teal"><span class="fn-icon">💬</span><div class="fn-name">WhatsApp</div><div class="fn-sub">Contacto &lt;5 min</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">👔</span><div class="fn-name">Dynamics Sales</div><div class="fn-sub">SQL creado automático</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">🔔</span><div class="fn-name">Power Automate</div><div class="fn-sub">Alerta Teams vendedor</div></div></div>
+    </div>
+    <div style="margin-bottom:4px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;">CAPA DE CREATIVOS · DÍA 1 — SIN DISEÑADOR</div>
+    <div class="flow-row" style="margin-bottom:16px;">
+      <div class="fn"><div class="fn-box purple"><span class="fn-icon">✍️</span><div class="fn-name">Claude</div><div class="fn-sub">Copy del ad (10 min)</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box teal"><span class="fn-icon">🖼️</span><div class="fn-name">Midjourney</div><div class="fn-sub">Imagen maestra (5 min)</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box green"><span class="fn-icon">🎨</span><div class="fn-name">Bannerbear</div><div class="fn-sub">1:1, 16:9, 9:16 (2 min)</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box red"><span class="fn-icon">🚀</span><div class="fn-name">Meta · LinkedIn · Google</div><div class="fn-sub">Ads activos</div></div></div>
+    </div>
+    <div style="margin-bottom:4px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;">CAPA DE MEDICIÓN EN TIEMPO REAL</div>
+    <div class="flow-row">
+      <div class="fn"><div class="fn-box red"><span class="fn-icon">📡</span><div class="fn-name">Meta Ads API</div><div class="fn-sub">Datos tiempo real</div></div></div>
+      <div class="fa">+</div>
+      <div class="fn"><div class="fn-box blue"><span class="fn-icon">📡</span><div class="fn-name">Google Ads API</div><div class="fn-sub">Datos tiempo real</div></div></div>
+      <div class="fa">+</div>
+      <div class="fn"><div class="fn-box blue"><span class="fn-icon">📡</span><div class="fn-name">LinkedIn Ads API</div><div class="fn-sub">Datos tiempo real</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box amber"><span class="fn-icon">🔗</span><div class="fn-name">Supermetrics</div><div class="fn-sub">Conector nativo Power BI</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">📈</span><div class="fn-name">Power BI</div><div class="fn-sub">Dashboard diario auto</div></div></div>
+      <div class="fa">+</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">🖱️</span><div class="fn-name">MS Clarity</div><div class="fn-sub">Heatmaps landing</div></div></div>
+    </div>
+  </div>
+
+  <div class="stitle">Tareas semana por semana</div>
+  <div class="grid-2">
+    <div class="card">
+      <div style="color:var(--blue);font-family:'Syne',sans-serif;font-weight:700;font-size:13px;margin-bottom:12px;">Semana 1 — Cimientos técnicos + primeros artes</div>
+      <ul class="task-list">
+        <li class="task-item"><div class="task-num">01</div><div class="task-content"><div class="task-title">GTM + GA4 con eventos clave</div><div class="task-desc">form_submit, click_whatsapp, page_view en landing Acronis, 3CX y Fortinet</div></div><div class="task-tag b-red">Día 1–2</div></li>
+        <li class="task-item"><div class="task-num">02</div><div class="task-content"><div class="task-title">Segment como hub server-side</div><div class="task-desc">Conectar hacia Meta CAPI, Google Ads, GA4 y Dynamics simultáneamente</div></div><div class="task-tag b-red">Día 2–4</div></li>
+        <li class="task-item"><div class="task-num">03</div><div class="task-content"><div class="task-title">Primeros creativos con Claude + Midjourney + Bannerbear</div><div class="task-desc">4 sets: ciberseguridad Fortinet, Acronis Backup, 3CX PBX, Microsoft 365. Copy en 3 variantes. 20 min/set.</div></div><div class="task-tag b-purple">Día 1–3</div></li>
+        <li class="task-item" style="border-bottom:none;"><div class="task-num">04</div><div class="task-content"><div class="task-title">Make: webhook Meta Lead Ads → Dynamics</div><div class="task-desc">Flujo base listo antes de encender los ads. MS Clarity activo en landing.</div></div><div class="task-tag b-blue">Día 3–5</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="color:var(--blue);font-family:'Syne',sans-serif;font-weight:700;font-size:13px;margin-bottom:12px;">Semana 2 — Campañas y primer SQL</div>
+      <ul class="task-list">
+        <li class="task-item"><div class="task-num">05</div><div class="task-content"><div class="task-title">Encender Meta Ads + Google Ads + LinkedIn Ads</div><div class="task-desc">Meta: Lead Ads y video. Google: búsquedas "ciberseguridad empresa México". LinkedIn: cargo IT Director/CISO.</div></div><div class="task-tag b-red">Día 8</div></li>
+        <li class="task-item"><div class="task-num">06</div><div class="task-content"><div class="task-title">Flujo Make: lead → Claude → WhatsApp → Dynamics</div><div class="task-desc">Primer lead que entre recibe mensaje personalizado en &lt;5 min y aparece en el CRM automáticamente</div></div><div class="task-tag b-purple">Día 9–10</div></li>
+        <li class="task-item"><div class="task-num">07</div><div class="task-content"><div class="task-title">Power BI conectado + Power Automate alerta Teams</div><div class="task-desc">Cuando Dynamics crea un SQL → alerta automática al equipo de ventas en Teams. Supermetrics activo.</div></div><div class="task-tag b-ms">Día 10–12</div></li>
+        <li class="task-item" style="border-bottom:none;"><div class="task-num">08</div><div class="task-content"><div class="task-title">Primer SQL en Dynamics + primer reporte ejecutivo</div><div class="task-desc">Claude genera resumen de semana 1 → Copilot lo formatea → Outlook lo envía al director.</div></div><div class="task-tag b-teal">Día 14</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="color:var(--blue);font-family:'Syne',sans-serif;font-weight:700;font-size:13px;margin-bottom:12px;">Semana 3 — Optimización y A/B</div>
+      <ul class="task-list">
+        <li class="task-item"><div class="task-num">09</div><div class="task-content"><div class="task-title">Supermetrics → Power BI mostrando datos en tiempo real</div><div class="task-desc">Meta, Google y LinkedIn consolidados. Actualización cada hora. Director ve ROAS sin que nadie haga nada.</div></div><div class="task-tag b-amber">Día 15–17</div></li>
+        <li class="task-item"><div class="task-num">10</div><div class="task-content"><div class="task-title">Segunda ronda de artes: A/B test del copy</div><div class="task-desc">2 variantes por producto. Hook emocional vs propuesta de valor directa. Bannerbear genera todos los formatos.</div></div><div class="task-tag b-purple">Día 15–18</div></li>
+        <li class="task-item" style="border-bottom:none;"><div class="task-num">11</div><div class="task-content"><div class="task-title">Clarity: primeros heatmaps → ajuste en landing</div><div class="task-desc">7 días de tráfico = suficiente para ver dónde abandona el prospecto. Mover CTA si es necesario.</div></div><div class="task-tag b-ms">Día 16–18</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="color:var(--blue);font-family:'Syne',sans-serif;font-weight:700;font-size:13px;margin-bottom:12px;">Semana 4 — Cierre mes 1 + preparar mes 2</div>
+      <ul class="task-list">
+        <li class="task-item"><div class="task-num">12</div><div class="task-content"><div class="task-title">Reporte día 30: primeros datos reales de CPL y ROAS</div><div class="task-desc">Power BI + Claude genera análisis completo → Outlook al director el lunes 8am.</div></div><div class="task-tag b-ms">Día 28–30</div></li>
+        <li class="task-item"><div class="task-num">13</div><div class="task-content"><div class="task-title">Definir ganadores creativos del mes 1</div><div class="task-desc">Pausar ad sets con CTR bajo. Escalar presupuesto a ganadores. Datos reales, no intuición.</div></div><div class="task-tag b-amber">Día 29–30</div></li>
+        <li class="task-item" style="border-bottom:none;"><div class="task-num">14</div><div class="task-content"><div class="task-title">Configurar Make para pipeline de video IA (mes 2)</div><div class="task-desc">Conectar HeyGen API y ElevenLabs. Primeras pruebas de avatar antes de encenderlo en mes 2.</div></div><div class="task-tag b-purple">Día 25–30</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note note-blue">
+    <strong>Creativos desde el Día 1 — ¿por qué es no negociable?</strong> Sin artes no hay ads. Sin ads no hay SQL. El pipeline: Claude escribe el copy (10 min) → Midjourney genera la imagen B2B fotorrealista (5 min) → Bannerbear exporta todos los formatos (2 min). Total: menos de 20 minutos para un set completo de creativos profesionales listos para pautar en Meta, Google y LinkedIn.
+  </div>
+</section>
+
+<!-- ═══════════════ MES 2 ═══════════════ -->
+<section id="mes2" class="section">
+  <div class="month-header">
+    <div>
+      <div class="month-badge" style="background:var(--purple-soft);color:var(--purple);">Días 31–60</div>
+      <div class="month-title">Mes 2 · Automatización<br>inteligente + video IA</div>
+      <div class="month-desc">El ecosistema ya genera leads. Ahora se escala: video IA activo, scoring automático con Claude API, pipeline de datos corriendo solo hacia Power BI en tiempo real, y Open Claw clasificando cada lead.</div>
+    </div>
+    <div class="month-kpis">
+      <div class="mkpi"><div class="mkpi-val" style="color:var(--purple);">$41,000</div><div class="mkpi-lbl">MXN pauta mes 2</div></div>
+      <div class="mkpi"><div class="mkpi-val" style="color:var(--teal);">40–65</div><div class="mkpi-lbl">SQL proyectados mes 2</div></div>
+    </div>
+  </div>
+
+  <div class="stitle">Flujo del ecosistema — Mes 2 (todo lo del mes 1 + capas de IA)</div>
+  <div class="flow-container">
+    <div class="flow-title">Stack completo con Open Claw, video IA y reporting automatizado</div>
+    <div style="margin-bottom:4px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;">CAPA DE CAPTACIÓN (igual que mes 1 · ahora con video ads)</div>
+    <div class="flow-row" style="margin-bottom:16px;">
+      <div class="fn"><div class="fn-box red"><span class="fn-icon">📣</span><div class="fn-name">Meta Ads</div><div class="fn-sub">+ Video HeyGen activo</div></div></div>
+      <div class="fa">+</div>
+      <div class="fn"><div class="fn-box red"><span class="fn-icon">🔍</span><div class="fn-name">Google PMax</div><div class="fn-sub">Optimizado con señal CAPI</div></div></div>
+      <div class="fa">+</div>
+      <div class="fn"><div class="fn-box blue"><span class="fn-icon">💼</span><div class="fn-name">LinkedIn Ads</div><div class="fn-sub">Message Ads a CISOs</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box amber"><span class="fn-icon">⚡</span><div class="fn-name">Segment CDP</div><div class="fn-sub">Identity resolution</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box teal"><span class="fn-icon">🎯</span><div class="fn-name">CAPI server-side</div><div class="fn-sub">Meta + Google ≥80%</div></div></div>
+    </div>
+    <div style="margin-bottom:4px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;">OPEN CLAW · FLUJO INTELIGENTE CON CLAUDE API</div>
+    <div class="flow-row" style="margin-bottom:16px;">
+      <div class="fn"><div class="fn-box amber"><span class="fn-icon">📋</span><div class="fn-name">Lead entra</div><div class="fn-sub">Empresa, cargo, interés</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box blue"><span class="fn-icon">⚙️</span><div class="fn-name">Make</div><div class="fn-sub">HTTP → Claude API</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box purple"><span class="fn-icon">🧠</span><div class="fn-name">Claude clasifica</div><div class="fn-sub">JSON: score + categoría</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box teal"><span class="fn-icon">💬</span><div class="fn-name">WA personalizado</div><div class="fn-sub">Por industria y producto</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">👔</span><div class="fn-name">Dynamics SQL</div><div class="fn-sub">Score + historial</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">✉️</span><div class="fn-name">Copilot</div><div class="fn-sub">Draft propuesta Outlook</div></div></div>
+    </div>
+    <div style="margin-bottom:4px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;">PIPELINE DE VIDEO IA · NUEVO EN MES 2</div>
+    <div class="flow-row" style="margin-bottom:16px;">
+      <div class="fn"><div class="fn-box purple"><span class="fn-icon">✍️</span><div class="fn-name">Claude</div><div class="fn-sub">Script 60s por producto</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box teal"><span class="fn-icon">🎙️</span><div class="fn-name">ElevenLabs</div><div class="fn-sub">Voz MX clonada</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box green"><span class="fn-icon">🎭</span><div class="fn-name">HeyGen</div><div class="fn-sub">Avatar habla el script</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box blue"><span class="fn-icon">🎬</span><div class="fn-name">Runway ML</div><div class="fn-sub">B-roll generado IA</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box amber"><span class="fn-icon">✂️</span><div class="fn-name">Adobe Premiere</div><div class="fn-sub">Corte final</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box teal"><span class="fn-icon">📱</span><div class="fn-name">Captions.ai</div><div class="fn-sub">Subtítulos auto</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box red"><span class="fn-icon">🚀</span><div class="fn-name">Meta · LI · Google</div><div class="fn-sub">Video ads activos</div></div></div>
+    </div>
+    <div style="margin-bottom:4px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;">REPORTING AUTOMATIZADO · ADS EN TIEMPO REAL → POWER BI</div>
+    <div class="flow-row">
+      <div class="fn"><div class="fn-box red"><span class="fn-icon">📡</span><div class="fn-name">Meta/Google/LI APIs</div><div class="fn-sub">Datos en tiempo real</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box amber"><span class="fn-icon">🔗</span><div class="fn-name">Supermetrics</div><div class="fn-sub">Conector nativo PBI</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">📊</span><div class="fn-name">Power BI</div><div class="fn-sub">Dashboard diario auto</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box purple"><span class="fn-icon">🧠</span><div class="fn-name">Claude</div><div class="fn-sub">Análisis + recomend.</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">📧</span><div class="fn-name">Outlook · lunes 8am</div><div class="fn-sub">Reporte ejecutivo auto</div></div></div>
+    </div>
+  </div>
+
+  <div class="stitle">Tipos de video para ads — producidos con IA en &lt;2 horas</div>
+  <div class="card" style="margin-bottom:22px;">
+    <div class="creative-step">
+      <div class="cs-num">01</div>
+      <div class="cs-content">
+        <div class="cs-title">Demo Acronis Backup — "¿Y si mañana pierdes todo tu servidor?"</div>
+        <div class="cs-tool">Claude → ElevenLabs → HeyGen → Runway → Captions.ai · 60 segundos</div>
+        <div class="cs-desc">Avatar explica el riesgo de no tener backup + demo de recuperación en 1 click. B-roll: servidor encendido, apagado, recuperado. Audiencia: CTO/Dueño PYME en Meta Ads.</div>
+      </div>
+    </div>
+    <div class="creative-step">
+      <div class="cs-num">02</div>
+      <div class="cs-content">
+        <div class="cs-title">Fortinet — "Tu empresa tiene más brechas de las que crees"</div>
+        <div class="cs-tool">Claude (hook de miedo) → ElevenLabs → HeyGen → Runway (red corporativa IA) · 45 seg</div>
+        <div class="cs-desc">Narrativa de amenaza + solución. Audiencia: CISO y IT Director en LinkedIn Message Ads. CTA: "Agenda una auditoría gratuita". 16:9 LinkedIn + 1:1 Meta.</div>
+      </div>
+    </div>
+    <div class="creative-step">
+      <div class="cs-num">03</div>
+      <div class="cs-content">
+        <div class="cs-title">3CX — "Corta el costo de tu telefonía a la mitad"</div>
+        <div class="cs-tool">Claude → ElevenLabs → HeyGen → Captions.ai · 30 segundos</div>
+        <div class="cs-desc">Propuesta de valor directa: factura de telefonía fija vs 3CX. B-roll: oficina moderna con teléfonos IP. Google Search. Formato 9:16 para Meta stories.</div>
+      </div>
+    </div>
+    <div class="creative-step" style="border-bottom:none;">
+      <div class="cs-num">04</div>
+      <div class="cs-content">
+        <div class="cs-title">Microsoft 365 — "Tu equipo ya trabaja así. ¿El tuyo también?"</div>
+        <div class="cs-tool">Claude → Midjourney (imágenes colaboración) → Bannerbear · Carrusel + Video Reels</div>
+        <div class="cs-desc">Productividad + seguridad Teams + Copilot. Directores de empresa 50-200 empleados en LinkedIn. CTA: "Demo gratuita en 20 minutos".</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note note-purple">
+    <strong>Open Claw en acción — escenario real:</strong> Un lead llena el formulario desde una empresa de manufactura en Monterrey, cargo: Gerente de TI, interés: Fortinet. Make recibe el evento → llama a Claude API: <em>"Empresa manufactura, Gerente TI, interés Fortinet, México. Score 1-10, clasifica SQL/MQL/Frío, redacta mensaje WA 3 líneas."</em> → Claude responde JSON: score: 8, tipo: SQL, mensaje personalizado → WhatsApp enviado en 90 segundos → Dynamics actualizado → Copilot redacta draft de propuesta en Outlook. Vendedor llega el lunes con la reunión ya agendada.
+  </div>
+</section>
+
+<!-- ═══════════════ MES 3 ═══════════════ -->
+<section id="mes3" class="section">
+  <div class="month-header">
+    <div>
+      <div class="month-badge" style="background:var(--teal-soft);color:var(--teal);">Días 61–90</div>
+      <div class="month-title">Mes 3 · Escala y<br>validación de planta</div>
+      <div class="month-desc">El sistema corre solo. Web scraping activo con doble fuente de SQL. Make orquesta el pipeline de video automáticamente. Scorecard para posición de planta.</div>
+    </div>
+    <div class="month-kpis">
+      <div class="mkpi"><div class="mkpi-val" style="color:var(--teal);">$53,000</div><div class="mkpi-lbl">MXN pauta mes 3</div></div>
+      <div class="mkpi"><div class="mkpi-val" style="color:var(--amber);">80–130</div><div class="mkpi-lbl">SQL proyectados acum. mes 3</div></div>
+    </div>
+  </div>
+
+  <div class="stitle">Flujo del ecosistema — Mes 3 (semi-automatizado end-to-end)</div>
+  <div class="flow-container">
+    <div class="flow-title">Pipeline completo · Video, leads inbound + outbound y reporting corriendo sin intervención manual</div>
+    <div style="margin-bottom:4px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;">CREATIVO AUTOMATIZADO · MAKE ORQUESTA TODO</div>
+    <div class="flow-row" style="margin-bottom:16px;">
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">📊</span><div class="fn-name">Power BI</div><div class="fn-sub">Detecta ad set bajo ROAS</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box blue"><span class="fn-icon">⚙️</span><div class="fn-name">Make</div><div class="fn-sub">Trigger automático</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box purple"><span class="fn-icon">🧠</span><div class="fn-name">Claude API</div><div class="fn-sub">Nuevo script en JSON</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box teal"><span class="fn-icon">🎙️</span><div class="fn-name">ElevenLabs API</div><div class="fn-sub">Genera audio .mp3</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box green"><span class="fn-icon">🎭</span><div class="fn-name">HeyGen API</div><div class="fn-sub">Video .mp4 generado</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box amber"><span class="fn-icon">🎨</span><div class="fn-name">Bannerbear</div><div class="fn-sub">Todos los formatos</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">✅</span><div class="fn-name">WA notifica</div><div class="fn-sub">Video listo para pautar</div></div></div>
+    </div>
+    <div style="margin-bottom:4px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;">WEB SCRAPING · PROSPECCIÓN ACTIVA OUTBOUND · NUEVO EN MES 3</div>
+    <div class="flow-row" style="margin-bottom:16px;">
+      <div class="fn"><div class="fn-box teal"><span class="fn-icon">👻</span><div class="fn-name">PhantomBuster</div><div class="fn-sub">Raspa CISOs LinkedIn</div></div></div>
+      <div class="fa">+</div>
+      <div class="fn"><div class="fn-box teal"><span class="fn-icon">🕷️</span><div class="fn-name">Apify</div><div class="fn-sub">CompraNet + directorios</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box teal"><span class="fn-icon">🧱</span><div class="fn-name">Clay</div><div class="fn-sub">Email + tech stack + cargo</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box blue"><span class="fn-icon">⚙️</span><div class="fn-name">Make</div><div class="fn-sub">Limpia y filtra</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box purple"><span class="fn-icon">🧠</span><div class="fn-name">Claude</div><div class="fn-sub">Score: SQL/MQL/Frío</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">👔</span><div class="fn-name">Dynamics</div><div class="fn-sub">Lead calificado</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">💼</span><div class="fn-name">Sales Navigator</div><div class="fn-sub">DM automático</div></div></div>
+    </div>
+    <div style="margin-bottom:4px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;">NURTURING Y CIERRE · DYNAMICS COMO CRM PRINCIPAL</div>
+    <div class="flow-row">
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">👔</span><div class="fn-name">Dynamics SQL</div><div class="fn-sub">Pipeline visible</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">📧</span><div class="fn-name">Secuencia email</div><div class="fn-sub">Dynamics + Copilot</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box purple"><span class="fn-icon">🤖</span><div class="fn-name">Claude draft</div><div class="fn-sub">Propuesta por industria</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box ms"><span class="fn-icon">💼</span><div class="fn-name">LinkedIn DM</div><div class="fn-sub">Sales Navigator auto</div></div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box green"><span class="fn-icon">🤝</span><div class="fn-name">Cierre</div><div class="fn-sub">Contrato firmado</div></div></div>
+    </div>
+  </div>
+
+  <div class="stitle">Scorecard día 90 — validación de planta</div>
+  <div class="card" style="margin-bottom:22px;">
+    <table class="kpi-table">
+      <thead>
+        <tr>
+          <th>KPI</th>
+          <th>Herramienta que lo valida</th>
+          <th>Línea base</th>
+          <th>Objetivo día 90</th>
+          <th>Cómo se mejora</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><div class="kpi-metric">Velocidad contacto a lead</div></td><td>Make + WhatsApp + Dynamics</td><td style="color:var(--muted);">+24 horas (manual)</td><td class="kpi-target">&lt; 5 minutos</td><td style="color:var(--muted);font-size:11px;">Flujo automático Segment → Make → Claude → WhatsApp</td></tr>
+        <tr><td><div class="kpi-metric">ROAS campañas</div></td><td>Supermetrics → Power BI</td><td style="color:var(--muted);">Sin referencia</td><td class="kpi-target">≥ 3x</td><td style="color:var(--muted);font-size:11px;">CAPI limpio + A/B creativos semanales + Clarity en landing</td></tr>
+        <tr><td><div class="kpi-metric">Match rate CAPI</div></td><td>Segment → Meta CAPI</td><td style="color:var(--muted);">~40–50% (solo pixel)</td><td class="kpi-target">≥ 80%</td><td style="color:var(--muted);font-size:11px;">Server-side tracking vía Segment con datos first-party</td></tr>
+        <tr><td><div class="kpi-metric">Costo por lead (CPL)</div></td><td>GA4 + Power BI</td><td style="color:var(--muted);">Sin referencia</td><td class="kpi-target">↓ 30% vs mes 1</td><td style="color:var(--muted);font-size:11px;">Optimización de audiencias con señal CAPI + creativos A/B</td></tr>
+        <tr><td><div class="kpi-metric">SQL generados (inbound)</div></td><td>Dynamics + Make + Claude</td><td style="color:var(--muted);">0</td><td class="kpi-target">70–90 acum.</td><td style="color:var(--muted);font-size:11px;">Ads optimizados + Claude filtra 40–55% de leads como SQL</td></tr>
+        <tr><td><div class="kpi-metric">SQL generados (outbound)</div></td><td>PhantomBuster + Clay + Claude</td><td style="color:var(--muted);">0</td><td class="kpi-target">30–40 acum.</td><td style="color:var(--muted);font-size:11px;">50 prospectos/semana → Clay enriquece → Claude filtra ~30%</td></tr>
+        <tr><td><div class="kpi-metric">Tiempo producción de ad</div></td><td>Midjourney + Bannerbear / HeyGen</td><td style="color:var(--muted);">3–5 días (agencia)</td><td class="kpi-target">&lt; 2 horas</td><td style="color:var(--muted);font-size:11px;">Pipeline Claude → imagen/video IA → Bannerbear automático</td></tr>
+        <tr><td><div class="kpi-metric">Creativos producidos</div></td><td>Midjourney + HeyGen + Bannerbear</td><td style="color:var(--muted);">0</td><td class="kpi-target">35+ sets</td><td style="color:var(--muted);font-size:11px;">Imagen + video + variantes. Sin diseñador. Sin agencia.</td></tr>
+        <tr><td><div class="kpi-metric">Reporte ejecutivo</div></td><td>Supermetrics → Power BI → Claude → Outlook</td><td style="color:var(--muted);">Manual · semanal</td><td class="kpi-target">Automático · lunes 8am</td><td style="color:var(--muted);font-size:11px;">Make extrae → Claude analiza → Outlook envía sin intervención</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note note-teal">
+    <strong>¿Por qué Dynamics reemplaza Manychat?</strong> Dynamics Sales tiene LinkedIn Sales Navigator integrado (DMs secuenciales por cargo), secuencias de email tipo cadena de ventas, y Power Automate conecta WhatsApp Business API nativa. Todo dentro del ecosistema Microsoft que ya tienen. Manychat era una herramienta externa con costo mensual que duplicaba funciones ya disponibles en M365.
+  </div>
+</section>
+
+<!-- ═══════════════ HERRAMIENTAS ═══════════════ -->
+<section id="herramientas" class="section">
+  <div class="stitle">Por qué se paga cada herramienta — sin empalmes, rol único</div>
+
+  <div class="tool-section">
+    <div class="stitle" style="font-size:10px;">Medición y datos — la base de toda optimización</div>
+    <div class="tool-grid">
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Segment</div><div class="no-overlap">No duplica Dynamics ni Make</div></div><div class="tc-badge b-amber">$2,400 MXN/mes</div></div>
+        <div class="tc-role" style="color:var(--amber);">CDP · Hub de señal server-side</div>
+        <div class="tc-desc">Cuando alguien llena un formulario, Segment envía ese evento simultáneamente a Meta CAPI, Google Ads, GA4 y Dynamics desde el servidor, no desde el navegador. Eso sube el match rate de CAPI de 45% a 80%+. El pixel solo lo bloquean iOS 14+ y ad blockers. Segment no.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Por qué pagas esto y no solo el pixel</div>
+          <ul>
+            <li>1 evento → 300+ destinos simultáneamente sin duplicar código</li>
+            <li>Identity resolution: mismo usuario en móvil y desktop = mismo perfil</li>
+            <li>CAC baja 20–35% porque Meta recibe señal limpia para optimizar</li>
+            <li>Se integra nativo con Dynamics Sales en el ecosistema M365</li>
+          </ul>
+        </div>
+        <div class="tc-real"><div class="tc-real-title">Escenario real</div><div class="tc-real-text">Prospecto busca "firewall empresarial" en Google, entra a la landing, llena el formulario. Segment toma ese evento server-side → Meta CAPI (busca más como él) + Google PMax (optimiza) + GA4 (analytics) + Dynamics (CRM). Todo en milisegundos. Sin Segment, solo el 45% de esas conversiones llegan a Meta.</div></div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">MS Clarity</div><div class="no-overlap">Gratis · Microsoft nativo</div></div><div class="tc-badge b-ms">GRATIS</div></div>
+        <div class="tc-role" style="color:var(--ms);">Heatmaps + Grabaciones de sesión en landing</div>
+        <div class="tc-desc">Clarity graba cada visita a la landing page del MSP y muestra mapas de calor: dónde hacen clic, hasta dónde scrollean, en qué parte abandonan el formulario. Es la diferencia entre adivinar por qué nadie convierte y saberlo con datos reales de comportamiento.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Para qué se usa exactamente</div>
+          <ul>
+            <li>¿Nadie llega al botón "Agendar demo"? Mover el CTA más arriba.</li>
+            <li>¿La gente hace clic en algo que no es link? Convertirlo en link.</li>
+            <li>¿Se van en el bloque de precios? Replantear el copy de pricing.</li>
+            <li>Integrado con GA4: comportamiento + conversión en el mismo contexto.</li>
+          </ul>
+        </div>
+        <div class="tc-real"><div class="tc-real-title">Escenario real</div><div class="tc-real-text">Después de 2 semanas de tráfico, Clarity muestra que el 80% abandona antes de ver el formulario. El bloque "¿Por qué nosotros?" es muy largo. Se recorta, el formulario sube al fold. La tasa de conversión pasa de 1.2% a 2.8%. El CPL baja a la mitad sin tocar el presupuesto de pauta.</div></div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Supermetrics</div><div class="no-overlap">Nativo para Power BI · ecosistema M365</div></div><div class="tc-badge b-amber">$1,800 MXN/mes</div></div>
+        <div class="tc-role" style="color:var(--amber);">Conector Ads → Power BI en tiempo real · Integración ads con M365</div>
+        <div class="tc-desc">A diferencia de Porter Metrics y Adveronix (diseñados para Google Sheets y Looker Studio), Supermetrics tiene conector nativo directo con Power BI. Para una empresa 100% Microsoft 365, es la opción correcta: Meta, Google Ads y LinkedIn Ads llegan a Power BI sin pasar por Google. Los datos de ads se actualizan hasta cada hora, automáticamente.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Por qué no Porter Metrics en este ecosistema</div>
+          <ul>
+            <li>Porter y Adveronix viven en Google Sheets/Looker Studio — ecosistema equivocado</li>
+            <li>Supermetrics conecta directo: Meta Ads API → Power BI sin intermediarios</li>
+            <li>Actualizaciones cada hora en Power BI Pro — dashboards siempre frescos</li>
+            <li>El director abre Power BI y ve el ROAS del día anterior sin que nadie haga nada</li>
+          </ul>
+        </div>
+        <div class="tc-real"><div class="tc-real-title">Escenario real</div><div class="tc-real-text">El lunes 8am, Power BI ya tiene los datos de Meta, Google y LinkedIn de la semana consolidados. Supermetrics los extrajo automáticamente. Make toma ese resumen → Claude genera el párrafo ejecutivo → Outlook lo envía al director. El arquitecto no pasó ni 5 minutos en el reporte.</div></div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">GA4 + GTM</div><div class="no-overlap">Base de toda la medición</div></div><div class="tc-badge b-blue">GRATIS</div></div>
+        <div class="tc-role" style="color:var(--blue);">Analytics de comportamiento + conversión · complementa CAPI</div>
+        <div class="tc-desc">GA4 registra cada evento en la landing: visitas, scrolls, clics, envíos de formulario. GTM permite instalar y actualizar todos los tags (Meta Pixel, Google Ads, LinkedIn Insight, Clarity) sin tocar el código de la landing. Es la capa de medición base sobre la que trabaja todo el resto del stack.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Eventos clave que se configuran</div>
+          <ul>
+            <li>form_submit: envío de formulario (conversión principal)</li>
+            <li>click_whatsapp: clic en botón de WhatsApp de la landing</li>
+            <li>scroll_depth_75: llegó al 75% de la página (señal de intención)</li>
+            <li>video_play: reprodujo el video de producto (señal de intención alta)</li>
+          </ul>
+        </div>
+        <div class="tc-real"><div class="tc-real-title">Escenario real</div><div class="tc-real-text">GA4 muestra que el 60% de las conversiones vienen de mobile. El diseño del formulario en mobile es difícil de llenar. Se simplifica a 3 campos. La tasa de conversión mobile sube 40%. Este dato no existía antes de GA4.</div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="stitle" style="font-size:10px;">Web scraping — prospección activa sin esperar a que el lead llegue solo</div>
+    <div class="tool-grid">
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">PhantomBuster</div><div class="no-overlap">Integra con Make → Dynamics</div></div><div class="tc-badge b-teal">$560 MXN/mes</div></div>
+        <div class="tc-role" style="color:var(--teal);">Scraping de LinkedIn · extrae CISOs, IT Directors y CTOs automáticamente</div>
+        <div class="tc-desc">PhantomBuster usa bots configurables que raspan LinkedIn según filtros: cargo (CISO, IT Director, CTO), tamaño de empresa (50–500 empleados), industria (manufactura, finanzas, salud). Extrae nombre, empresa, cargo y URL de perfil automáticamente y los envía a Make cada semana sin intervención manual.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Flujo real de prospección</div>
+          <ul>
+            <li>Configuras el Phantom: "extrae 50 IT Directors de manufactura en CDMX"</li>
+            <li>PhantomBuster corre el scraping → lista de prospectos en CSV/JSON</li>
+            <li>Make recibe la lista → Claude califica si encajan con el MSP → crea en Dynamics</li>
+            <li>Sales Navigator de Dynamics envía DM de prospección automático</li>
+          </ul>
+        </div>
+        <div class="tc-real"><div class="tc-real-title">Escenario real</div><div class="tc-real-text">Sin PhantomBuster, esperas a que el lead llegue. Con PhantomBuster, cada semana entran 50 CISOs calificados a Dynamics sin que el vendedor haya tocado LinkedIn. El arquitecto configuró el Phantom una vez. Trabaja solo.</div></div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Clay</div><div class="no-overlap">Enriquece antes de que el vendedor llame</div></div><div class="tc-badge b-teal">$500 MXN/mes</div></div>
+        <div class="tc-role" style="color:var(--teal);">Enriquecimiento de leads · cargo, email verificado, tech stack actual</div>
+        <div class="tc-desc">Clay toma un nombre + empresa y en segundos regresa: email corporativo verificado, tech stack actual (¿usan Sophos? ¿tienen firewall antiguo?), número de empleados, y señales de intención de compra. Convierte un lead frío en un prospecto con contexto completo antes de que el vendedor lo contacte.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Por qué es diferenciador para este MSP</div>
+          <ul>
+            <li>Clay detecta firewall antiguo → lead prioritario para Fortinet</li>
+            <li>Sin herramienta de backup → lead prioritario para Acronis</li>
+            <li>Vendedor llama sabiendo exactamente qué problema tiene el prospecto</li>
+            <li>Tasa de conversión sube porque la llamada es consultiva, no fría</li>
+          </ul>
+        </div>
+        <div class="tc-real"><div class="tc-real-title">Escenario real</div><div class="tc-real-text">PhantomBuster extrae 50 IT Directors → Clay detecta que 12 usan tecnología legacy de seguridad → Claude los marca como "SQL alta prioridad Fortinet" → entran a Dynamics con ese contexto. Vendedor tiene agenda de llamadas con contexto real, no una lista fría.</div></div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Apify</div></div><div class="tc-badge b-teal">$400 MXN/mes</div></div>
+        <div class="tc-role" style="color:var(--teal);">Scraping de directorios, licitaciones y páginas de empresas target</div>
+        <div class="tc-desc">Apify raspa fuentes que PhantomBuster no toca: directorios de empresas (Kompass, Canaco), licitaciones públicas de gobierno que busquen ciberseguridad en CompraNet, y páginas de empleo (si una empresa publica "buscamos especialista en redes" es señal de que van a invertir en TI).</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Fuentes de prospección B2B para este MSP</div>
+          <ul>
+            <li>CompraNet: licitaciones ciberseguridad del gobierno federal y estatal</li>
+            <li>OCC / Indeed: empresas buscando personal de TI = están invirtiendo</li>
+            <li>Directorios: Canacintra, CMIC, AMIB — base de empresas calificadas</li>
+            <li>Todos los resultados van a Make → Clay enriquece → Claude clasifica → Dynamics</li>
+          </ul>
+        </div>
+        <div class="tc-real"><div class="tc-real-title">Escenario real</div><div class="tc-real-text">Apify detecta licitación en CompraNet: "Servicio de seguridad perimetral para dependencia gubernamental CDMX". Make extrae los datos → Claude redacta propuesta inicial de Fortinet → el equipo revisa y envía. Oportunidad identificada y abordada en menos de 1 hora.</div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="stitle" style="font-size:10px;">Automatización — Make vs Power Automate · sin empalme</div>
+    <div class="tool-grid">
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Make (Integromat)</div><div class="no-overlap">No duplica Power Automate</div></div><div class="tc-badge b-blue">$980 MXN/mes</div></div>
+        <div class="tc-role" style="color:var(--blue);">Orquestador de APIs externas — todo lo que no es Microsoft</div>
+        <div class="tc-desc">Make maneja lo externo: Meta Lead Ads, LinkedIn, Claude API, WhatsApp Cloud API, HeyGen, ElevenLabs, Bannerbear, Segment, PhantomBuster, Clay, Apify. Power Automate maneja lo interno: Dynamics, Teams, Outlook, SharePoint. Los dos corren en secuencia, nunca duplican funciones.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Flujos exclusivos de Make (que Power Automate no puede hacer)</div>
+          <ul>
+            <li>Lead de Meta → Claude → WhatsApp → crear en Dynamics</li>
+            <li>PhantomBuster → Clay → Claude clasifica → Dynamics → Sales Navigator DM</li>
+            <li>Detectar ad set bajo ROAS → Claude → ElevenLabs → HeyGen → WA notifica</li>
+            <li>Apify → CompraNet → Claude redacta propuesta → Outlook</li>
+          </ul>
+        </div>
+        <div class="tc-real"><div class="tc-real-title">La diferencia clave</div><div class="tc-real-text">Power Automate no tiene conector nativo para Meta Lead Ads, WhatsApp Cloud API, ElevenLabs, Claude API, PhantomBuster, Clay ni Apify. Make sí. Power Automate es excelente dentro de Microsoft. Make es el puente con todo lo de afuera.</div></div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Claude Pro · Open Claw</div><div class="no-overlap">No duplica Copilot</div></div><div class="tc-badge b-purple">$400 MXN/mes</div></div>
+        <div class="tc-role" style="color:var(--purple);">IA externa en flujos Make · califica leads · genera contenido · analiza</div>
+        <div class="tc-desc">Copilot trabaja dentro de M365 con documentos internos del equipo. Claude trabaja vía API en flujos externos de Make con datos de leads entrantes. Nunca se tocan. Claude puede ser llamado desde Make con un HTTP request, responder JSON estructurado y hacer cosas que Copilot no puede hacer en tiempo real.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Lo que Claude hace que Copilot no puede</div>
+          <ul>
+            <li>Recibir datos de un webhook de Segment y responder JSON estructurado</li>
+            <li>Ser llamado por Make vía HTTP sin intervención humana en tiempo real</li>
+            <li>Generar scripts de video para ElevenLabs automáticamente</li>
+            <li>Calificar leads de PhantomBuster/Clay como SQL/MQL/Frío con score</li>
+            <li>Analizar datos de Power BI y generar el párrafo ejecutivo del reporte lunes</li>
+          </ul>
+        </div>
+        <div class="tc-real"><div class="tc-real-title">Por qué $400 MXN/mes justifican el costo</div><div class="tc-real-text">Un flujo Make que llama a Claude procesa 100 leads/mes a centavos por llamada. El retorno: cada SQL convertido tiene un ticket promedio de $20,000–80,000 MXN/mes para un MSP. El costo de Claude es irrelevante frente a un solo cierre.</div></div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">WhatsApp Cloud API</div><div class="no-overlap">Integra nativo con Dynamics</div></div><div class="tc-badge b-green">~$800 MXN/mes</div></div>
+        <div class="tc-role" style="color:var(--green);">Canal de contacto inmediato con el lead · &lt;5 min desde que llena el form</div>
+        <div class="tc-desc">WhatsApp Cloud API es la versión oficial de Meta para empresas. Permite enviar mensajes programáticos desde Make sin riesgo de baneo. Power Automate puede conectar WhatsApp Business API nativa dentro de Dynamics para el nurturing posterior. Make lo usa para el contacto inicial automático.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Por qué WhatsApp y no solo email</div>
+          <ul>
+            <li>Tasa de apertura WhatsApp: 95%+ vs email: 20–30%</li>
+            <li>El lead recibe el mensaje mientras todavía está en la landing</li>
+            <li>Claude personaliza el mensaje por industria, producto y cargo detectado</li>
+            <li>Power Automate gestiona el nurturing posterior desde Dynamics</li>
+          </ul>
+        </div>
+        <div class="tc-real"><div class="tc-real-title">Escenario real</div><div class="tc-real-text">Lead llena formulario a las 9:14am. A las 9:15am recibe: "Hola [nombre], vi que te interesa Fortinet para [empresa]. Nuestro equipo ya protege empresas de manufactura como la tuya. ¿Hablamos esta semana?" Respuesta media en B2B: 34% responde en los primeros 30 min si el contacto es en menos de 5 min.</div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="stitle" style="font-size:10px;">Creativos — desde el día 1 hasta video automatizado en mes 3</div>
+    <div class="tool-grid">
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Midjourney</div></div><div class="tc-badge b-teal">$600 MXN/mes · Mes 1</div></div>
+        <div class="tc-role" style="color:var(--teal);">Generación de imagen maestra B2B para ads estáticos</div>
+        <div class="tc-desc">Copilot Designer genera imágenes genéricas. Midjourney genera imágenes fotorrealistas de nivel profesional con prompts específicos para B2B tech: sala de servidores, equipo corporativo de TI, instalaciones de red, topología de ciberseguridad. La diferencia visual es notable en los ads.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Flujo Mes 1 — imagen lista en 15 min</div>
+          <ul>
+            <li>Claude escribe el prompt: "corporate IT team reviewing network security dashboard, photorealistic, cinematic lighting, B2B tech style"</li>
+            <li>Midjourney genera 4 variantes en 90 segundos</li>
+            <li>La mejor va a Bannerbear → todos los formatos automáticos</li>
+            <li>A/B: misma imagen, copy diferente → Bannerbear genera ambas versiones</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">HeyGen + ElevenLabs</div></div><div class="tc-badge b-green">$1,020 MXN/mes · Mes 2</div></div>
+        <div class="tc-role" style="color:var(--green);">Avatar + voz IA · video de producto en 2 horas · sin estudio</div>
+        <div class="tc-desc">ElevenLabs clona la voz del vocero del MSP (o usa voz profesional español MX). HeyGen genera un avatar IA que habla con esa voz el script que Claude escribió. Sin grabar nada. Sin estudio. Sin locutor. Sin director. Un video de 60 segundos listo para pautar en 2 horas.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Pipeline de video real</div>
+          <ul>
+            <li>Claude escribe script de 60s para demo de Acronis</li>
+            <li>ElevenLabs genera audio .mp3 en 2 minutos</li>
+            <li>HeyGen: avatar + audio → video .mp4 en 10 minutos</li>
+            <li>Captions.ai: subtítulos en 3 minutos</li>
+            <li>Bannerbear: formato 9:16 y 1:1 en 2 minutos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Runway ML</div></div><div class="tc-badge b-blue">$400 MXN/mes · Mes 2</div></div>
+        <div class="tc-role" style="color:var(--blue);">B-roll generado con IA para enriquecer los videos de producto</div>
+        <div class="tc-desc">Runway genera clips de video de 4–16 segundos a partir de un prompt o imagen de referencia. Se usa para el B-roll de los videos de HeyGen: sala de servidores, red corporativa, dashboard de ciberseguridad. Elimina la necesidad de comprar stock de video o grabar locaciones.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Casos de uso concretos</div>
+          <ul>
+            <li>Clip de servidor encendiéndose para video de Acronis Backup</li>
+            <li>Animación de firewall bloqueando amenaza para video Fortinet</li>
+            <li>Oficina con equipo colaborando en Teams para video Microsoft 365</li>
+            <li>Se exporta en 16:9 y se recorta en 9:16 para Reels y Stories</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Bannerbear</div></div><div class="tc-badge b-teal">$980 MXN/mes · Mes 1</div></div>
+        <div class="tc-role" style="color:var(--teal);">Formatos automáticos vía API — escala sin diseñador</div>
+        <div class="tc-desc">Se crea un template con variables: imagen de fondo, título, subtítulo, CTA, logo. Bannerbear genera automáticamente todos los formatos (1:1, 16:9, 9:16, 4:5) para Meta, LinkedIn y Google Display en segundos. Make llama a la API automáticamente cuando se necesita un nuevo set de creativos.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Por qué importa para el día a día</div>
+          <ul>
+            <li>1 set de creativos → 6–8 formatos en 30 segundos</li>
+            <li>A/B testing: cambiar solo el título → nuevo formato sin abrir Photoshop</li>
+            <li>En mes 3: Make detecta bajo ROAS → Claude genera copy nuevo → Bannerbear publica</li>
+            <li>Todos los ads mantienen la identidad visual del MSP automáticamente</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Captions.ai</div></div><div class="tc-badge b-purple">Incluido · Mes 2</div></div>
+        <div class="tc-role" style="color:var(--purple);">Subtítulos automáticos para videos de ads · aumenta retención 40%+</div>
+        <div class="tc-desc">El 85% de los videos en redes sociales se ven sin sonido. Captions.ai agrega subtítulos animados automáticamente en menos de 3 minutos. Los subtítulos aumentan la retención y el CTR de los video ads. Se integra al final del pipeline HeyGen → Runway → Captions.ai → Bannerbear.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Por qué es esencial para los video ads de este MSP</div>
+          <ul>
+            <li>LinkedIn y Meta muestran videos en silencio por default</li>
+            <li>Subtítulos bien diseñados aumentan view-through rate hasta 40%</li>
+            <li>Se generan en español MX automáticamente desde el audio de ElevenLabs</li>
+            <li>Diferentes estilos de subtítulo para probar cuál convierte mejor</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Adobe Creative Cloud</div></div><div class="tc-badge b-amber">$1,200 MXN/mes</div></div>
+        <div class="tc-role" style="color:var(--amber);">Corte final de video + animaciones premium + identidad visual</div>
+        <div class="tc-desc">Adobe Premiere hace el corte final de los videos generados con HeyGen + Runway: color grading, transiciones, música de fondo, intro/outro con logo del MSP. After Effects para motion graphics de marca. Photoshop para retoques de imágenes de Midjourney. La capa humana de calidad sobre el pipeline IA.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Lo que se hace en Adobe que la IA no hace sola</div>
+          <ul>
+            <li>Color grading del B-roll de Runway para que se vea cohesivo</li>
+            <li>Intro animada con logo del MSP (1–2 segundos) para branding</li>
+            <li>Música de fondo licensiada + mezcla de audio</li>
+            <li>Retoque de imágenes Midjourney: quitar artefactos, ajustar composición</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="stitle" style="font-size:10px;">Microsoft 365 — lo que ya tienen y cómo se usa en esta estrategia</div>
+    <div class="tool-grid">
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Power BI</div><div class="no-overlap">Ya incluido M365</div></div><div class="tc-badge b-ms">Ya incluido</div></div>
+        <div class="tc-role" style="color:var(--ms);">Dashboard central · métricas de ads + CRM en tiempo real</div>
+        <div class="tc-desc">Power BI se conecta a Supermetrics (que trae los datos de Meta, Google y LinkedIn) y a Dynamics Sales (CRM). El resultado: un dashboard donde el director ve ROAS, CPL, SQL generados, pipeline de ventas, y velocidad de contacto, todo en tiempo real sin que nadie tenga que exportar nada a mano.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Qué muestra el dashboard</div>
+          <ul>
+            <li>ROAS y CPL por plataforma (Meta, Google, LinkedIn) en tiempo real</li>
+            <li>SQL generados inbound (ads) vs outbound (scraping) en Dynamics</li>
+            <li>Creativos activos vs performance: qué ad set está ganando</li>
+            <li>Velocidad promedio de contacto a lead (target: &lt;5 min)</li>
+          </ul>
+        </div>
+        <div class="tc-real"><div class="tc-real-title">Cómo explicarlo al cliente en 30 segundos</div><div class="tc-real-text">Power BI es su pantalla de control. Muestra en tiempo real cuánto están gastando en ads, cuántos leads están entrando, cuáles son SQL y cuántos están en proceso de cierre. Los datos llegan solos todos los días. Nadie tiene que hacer nada manualmente.</div></div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Microsoft Copilot</div><div class="no-overlap">Ya incluido M365</div></div><div class="tc-badge b-ms">Ya incluido</div></div>
+        <div class="tc-role" style="color:var(--ms);">IA interna M365 · productividad del equipo de ventas</div>
+        <div class="tc-desc">Copilot trabaja dentro de Outlook, Teams y Word. Sus usos en esta estrategia: redactar drafts de propuestas comerciales en Outlook para los SQL, generar resúmenes de reuniones de Teams con prospectos, y analizar documentos internos. No reemplaza a Claude — se complementan perfectamente.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Copilot en el flujo de ventas</div>
+          <ul>
+            <li>SQL entra a Dynamics → Copilot redacta draft de propuesta personalizada en Outlook</li>
+            <li>Reunión con prospecto terminada → Copilot resume los acuerdos en Teams</li>
+            <li>Vendedor pide a Copilot comparar Fortinet vs competencia en Word</li>
+            <li>Copilot analiza el historial de comunicación de un lead en Outlook</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Dynamics Sales</div><div class="no-overlap">CRM central · Ya incluido M365</div></div><div class="tc-badge b-ms">Ya incluido</div></div>
+        <div class="tc-role" style="color:var(--ms);">CRM + pipeline SQL + secuencias DM LinkedIn + nurturing email</div>
+        <div class="tc-desc">Dynamics Sales es el CRM donde viven todos los SQL. Make crea los leads automáticamente cuando Claude los califica. Power Automate envía alertas a Teams cuando entra un SQL. LinkedIn Sales Navigator (integrado en Dynamics) envía DMs automáticos. El ciclo completo de venta vive aquí.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Por qué Dynamics reemplaza Manychat</div>
+          <ul>
+            <li>LinkedIn Sales Navigator integrado: DMs secuenciales por cargo</li>
+            <li>Secuencias de email tipo cadena de ventas nativa</li>
+            <li>Power Automate conecta WhatsApp Business API sin herramienta extra</li>
+            <li>Manychat era redundante y costaba mensual sin valor adicional en M365</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tc-head"><div><div class="tc-name">Power Automate</div><div class="no-overlap">Flujos internos M365</div></div><div class="tc-badge b-ms">Ya incluido</div></div>
+        <div class="tc-role" style="color:var(--ms);">Automatización interna Microsoft · complementa Make</div>
+        <div class="tc-desc">Power Automate gestiona los flujos dentro del ecosistema Microsoft: cuando Dynamics crea un SQL, Power Automate envía la alerta al equipo en Teams. Cuando Make crea un lead en Dynamics, Power Automate activa la secuencia de email en Outlook. Se integra perfectamente con Make sin duplicar funciones.</div>
+        <div class="tc-use">
+          <div class="tc-use-title">Flujos exclusivos de Power Automate</div>
+          <ul>
+            <li>SQL creado en Dynamics → alerta en Teams al vendedor asignado</li>
+            <li>Lead inactivo 7 días → Copilot redacta email de re-engagement → Outlook</li>
+            <li>Propuesta enviada → recordatorio en Teams si no hay respuesta en 48h</li>
+            <li>Reporte semanal: exportar datos de Dynamics a SharePoint para dirección</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MÉTRICAS CLAVE ═══════════════ -->
+<section id="metricas" class="section">
+  <div class="hero" style="margin-bottom:26px;">
+    <div class="hero-tag">Métricas que debes entregar</div>
+    <div class="hero-title" style="font-size:26px;">Qué medir, cuándo y<br>qué le dices al cliente</div>
+    <div class="hero-sub" style="margin-bottom:0;">Estas son las métricas que el cliente entiende y las que tú necesitas para optimizar. Separadas por fuente de datos, frecuencia y objetivo por mes.</div>
+  </div>
+
+  <div class="stitle">Proyección real de SQL — desglose por fuente y por mes</div>
+  <div class="card" style="margin-bottom:22px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:18px;">
+      <div style="padding:16px 20px;border-right:1px solid var(--border);">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:12px;">Mes 1 · Fundación</div>
+        <div class="mbc-row"><span class="mbc-name">Leads brutos (ads)</span><span class="mbc-val" style="color:var(--blue);">42–66</span></div>
+        <div class="mbc-row"><span class="mbc-name">Tasa clasificación SQL</span><span class="mbc-val" style="color:var(--muted);">40–55%</span></div>
+        <div class="mbc-row"><span class="mbc-name">SQL inbound estimados</span><span class="mbc-val" style="color:var(--blue);">17–36</span></div>
+        <div class="mbc-row"><span class="mbc-name">SQL outbound (scraping)</span><span class="mbc-val" style="color:var(--muted);">0</span></div>
+        <div class="mbc-row" style="border-bottom:none;"><span class="mbc-name" style="font-weight:600;color:var(--white);">Total SQL mes 1</span><span class="mbc-val" style="color:var(--blue);">17–36</span></div>
+        <div style="margin-top:10px;font-size:11px;color:var(--muted);">Pauta: $30,000 MXN · CPL promedio: $450–700 MXN</div>
+      </div>
+      <div style="padding:16px 20px;border-right:1px solid var(--border);">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);margin-bottom:12px;">Mes 2 · Automatización</div>
+        <div class="mbc-row"><span class="mbc-name">Leads brutos (ads)</span><span class="mbc-val" style="color:var(--purple);">60–90</span></div>
+        <div class="mbc-row"><span class="mbc-name">Tasa clasificación SQL</span><span class="mbc-val" style="color:var(--muted);">45–55%</span></div>
+        <div class="mbc-row"><span class="mbc-name">SQL inbound estimados</span><span class="mbc-val" style="color:var(--purple);">27–49</span></div>
+        <div class="mbc-row"><span class="mbc-name">SQL outbound (prueba)</span><span class="mbc-val" style="color:var(--muted);">5–10</span></div>
+        <div class="mbc-row" style="border-bottom:none;"><span class="mbc-name" style="font-weight:600;color:var(--white);">Total SQL mes 2</span><span class="mbc-val" style="color:var(--purple);">32–59</span></div>
+        <div style="margin-top:10px;font-size:11px;color:var(--muted);">Pauta: $41,000 MXN · CPL baja ~20% por CAPI optimizado</div>
+      </div>
+      <div style="padding:16px 20px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:12px;">Mes 3 · Escala</div>
+        <div class="mbc-row"><span class="mbc-name">Leads brutos (ads)</span><span class="mbc-val" style="color:var(--teal);">80–120</span></div>
+        <div class="mbc-row"><span class="mbc-name">Tasa clasificación SQL</span><span class="mbc-val" style="color:var(--muted);">50–60%</span></div>
+        <div class="mbc-row"><span class="mbc-name">SQL inbound estimados</span><span class="mbc-val" style="color:var(--teal);">40–72</span></div>
+        <div class="mbc-row"><span class="mbc-name">SQL outbound (scraping activo)</span><span class="mbc-val" style="color:var(--teal);">30–40</span></div>
+        <div class="mbc-row" style="border-bottom:none;"><span class="mbc-name" style="font-weight:600;color:var(--white);">Total SQL mes 3</span><span class="mbc-val" style="color:var(--teal);">70–112</span></div>
+        <div style="margin-top:10px;font-size:11px;color:var(--muted);">Pauta: $53,000 MXN · Doble fuente: inbound + outbound</div>
+      </div>
+    </div>
+    <div style="background:var(--ink-3);border-radius:8px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Acumulado 90 días</div>
+        <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--white);">119–207 SQL</div>
+        <div style="font-size:11px;color:var(--muted);">rango real considerando variabilidad de mercado B2B</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Ticket promedio por cliente</div>
+        <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--teal);">$20,000–$80,000 MXN/mes</div>
+        <div style="font-size:11px;color:var(--muted);">Con tasa de cierre del 5–10%: 6–20 clientes nuevos en 90 días</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle">Métricas que debes reportar — por frecuencia</div>
+
+  <div class="grid-2" style="margin-bottom:22px;">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);margin-bottom:14px;">📅 Reporte semanal (lunes 8am · automático)</div>
+      <table class="kpi-table">
+        <thead><tr><th>Métrica</th><th>Fuente</th><th>Target</th></tr></thead>
+        <tbody>
+          <tr><td><div class="kpi-metric">ROAS por plataforma</div></td><td style="color:var(--muted);">Supermetrics → Power BI</td><td class="kpi-target">≥ 3x (mes 3)</td></tr>
+          <tr><td><div class="kpi-metric">Costo por lead (CPL)</div></td><td style="color:var(--muted);">GA4 + Power BI</td><td class="kpi-target">↓ 30% vs mes 1</td></tr>
+          <tr><td><div class="kpi-metric">SQL generados</div></td><td style="color:var(--muted);">Dynamics Sales</td><td class="kpi-target">Ver proyección</td></tr>
+          <tr><td><div class="kpi-metric">Velocidad contacto</div></td><td style="color:var(--muted);">Make + Dynamics</td><td class="kpi-target">&lt; 5 minutos</td></tr>
+          <tr><td><div class="kpi-metric">CTR por ad creativo</div></td><td style="color:var(--muted);">Meta/Google/LI APIs</td><td class="kpi-target">≥ 2% (Meta) · ≥ 0.5% (LI)</td></tr>
+          <tr><td><div class="kpi-metric">Creativos producidos</div></td><td style="color:var(--muted);">Bannerbear + HeyGen</td><td class="kpi-target">3+ nuevos sets/sem</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);margin-bottom:14px;">📊 Reporte mensual (día 30/60/90)</div>
+      <table class="kpi-table">
+        <thead><tr><th>Métrica</th><th>Fuente</th><th>Target</th></tr></thead>
+        <tbody>
+          <tr><td><div class="kpi-metric">Match rate CAPI</div></td><td style="color:var(--muted);">Segment → Meta Events Manager</td><td class="kpi-target">≥ 80%</td></tr>
+          <tr><td><div class="kpi-metric">CAC (Costo Adquisición Cliente)</div></td><td style="color:var(--muted);">Inversión total / cierres</td><td class="kpi-target">↓ 30% vs mes 1</td></tr>
+          <tr><td><div class="kpi-metric">Tasa conversión landing</div></td><td style="color:var(--muted);">GA4 + MS Clarity</td><td class="kpi-target">≥ 2.5% (de visita a lead)</td></tr>
+          <tr><td><div class="kpi-metric">SQL outbound (scraping)</div></td><td style="color:var(--muted);">PhantomBuster + Clay + Dynamics</td><td class="kpi-target">30–40 en mes 3</td></tr>
+          <tr><td><div class="kpi-metric">Tiempo producción de ad</div></td><td style="color:var(--muted);">Pipeline Claude + IA</td><td class="kpi-target">&lt; 2 horas</td></tr>
+          <tr><td><div class="kpi-metric">Pipeline comercial (MXN)</div></td><td style="color:var(--muted);">Dynamics Sales</td><td class="kpi-target">$500K+ MXN en oportunidades</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="stitle">Métricas de ads en tiempo real — qué conecta con Power BI</div>
+  <div class="card" style="margin-bottom:22px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;">
+      <div style="padding:14px 18px;border-right:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <span style="font-size:16px;">📣</span>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);">Meta Ads API → Supermetrics → Power BI</div>
+        </div>
+        <div class="mbc-row"><span class="mbc-name">Impresiones</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Tiempo real</span></div>
+        <div class="mbc-row"><span class="mbc-name">Clics (CTR)</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Tiempo real</span></div>
+        <div class="mbc-row"><span class="mbc-name">CPL (costo/lead)</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Tiempo real</span></div>
+        <div class="mbc-row"><span class="mbc-name">ROAS</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Tiempo real</span></div>
+        <div class="mbc-row"><span class="mbc-name">Match rate CAPI</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Diario</span></div>
+        <div class="mbc-row" style="border-bottom:none;"><span class="mbc-name">Frecuencia de ad</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Tiempo real</span></div>
+      </div>
+      <div style="padding:14px 18px;border-right:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <span style="font-size:16px;">🔍</span>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);">Google Ads API → Supermetrics → Power BI</div>
+        </div>
+        <div class="mbc-row"><span class="mbc-name">Impresiones (Search + PMax)</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Tiempo real</span></div>
+        <div class="mbc-row"><span class="mbc-name">CPC (costo por clic)</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Tiempo real</span></div>
+        <div class="mbc-row"><span class="mbc-name">Conversiones (GA4 linked)</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Diario</span></div>
+        <div class="mbc-row"><span class="mbc-name">Quality Score por keyword</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Semanal</span></div>
+        <div class="mbc-row"><span class="mbc-name">Top keywords convirtiendo</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Semanal</span></div>
+        <div class="mbc-row" style="border-bottom:none;"><span class="mbc-name">ROAS PMax</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Tiempo real</span></div>
+      </div>
+      <div style="padding:14px 18px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <span style="font-size:16px;">💼</span>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);">LinkedIn Ads API → Supermetrics → Power BI</div>
+        </div>
+        <div class="mbc-row"><span class="mbc-name">Alcance por cargo (CISO/IT Dir)</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Diario</span></div>
+        <div class="mbc-row"><span class="mbc-name">CTR Message Ads</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Diario</span></div>
+        <div class="mbc-row"><span class="mbc-name">Leads generados (Lead Gen Form)</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Tiempo real</span></div>
+        <div class="mbc-row"><span class="mbc-name">CPL LinkedIn</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Diario</span></div>
+        <div class="mbc-row"><span class="mbc-name">Engagement por empresa</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Semanal</span></div>
+        <div class="mbc-row" style="border-bottom:none;"><span class="mbc-name">Tasa de conversión Lead Gen Form</span><span class="mbc-val" style="font-size:13px;color:var(--text);">Semanal</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note note-amber">
+    <strong>Cómo explicar las métricas al cliente en 2 minutos:</strong> "Este dashboard (Power BI) se actualiza solo todos los días con los datos de Meta, Google y LinkedIn. Aquí ves cuánto está costando cada lead por plataforma, cuántos de esos leads son realmente calificados (SQL), y cuántos están avanzando en el proceso de ventas. Cuando un número baja, el sistema reacciona solo: genera un nuevo creativo o ajusta el presupuesto. Tú solo necesitas abrir este dashboard una vez a la semana."
+  </div>
+</section>
+
+<!-- ═══════════════ DASHBOARD POWER BI ═══════════════ -->
+<section id="dashboard" class="section">
+  <div class="hero" style="margin-bottom:26px;">
+    <div class="hero-tag">Dashboard · Power BI</div>
+    <div class="hero-title" style="font-size:26px;">Lo que el cliente ve<br>en su Power BI cada día</div>
+    <div class="hero-sub" style="margin-bottom:0;">Fácil de explicar para ti. Fácil de entender para el cliente. Datos de Meta, Google y LinkedIn en tiempo real, integrados con Dynamics Sales, todo en el ecosistema Microsoft 365 que ya tienen.</div>
+  </div>
+
+  <div class="note note-blue" style="margin-bottom:22px;">
+    <strong>Cómo funciona la integración:</strong> Supermetrics conecta las APIs de Meta Ads, Google Ads y LinkedIn Ads directamente a Power BI. Dynamics Sales (CRM) se conecta nativo a Power BI. Los datos se actualizan automáticamente cada hora. El cliente abre Power BI (que ya tienen en M365) y ve todo sin que nadie tenga que hacer nada.
+  </div>
+
+  <div class="dash-section-label">Vista ejecutiva — lo que el director ve primero</div>
+
+  <div class="dash-grid" style="margin-bottom:10px;">
+    <div class="dash-kpi-card" style="--accent-color:var(--teal);">
+      <div class="dkc-source">Dynamics Sales · Actualización: tiempo real</div>
+      <div class="dkc-val" style="color:var(--teal);">—</div>
+      <div class="dkc-label" style="color:var(--teal);">SQL Activos Totales</div>
+      <div class="dkc-sub">Inbound (ads) + Outbound (scraping) combinado</div>
+      <div class="dkc-badge" style="background:var(--teal-soft);color:var(--teal);">↑ Objetivo: 100–130 en 90 días</div>
+    </div>
+    <div class="dash-kpi-card" style="--accent-color:var(--blue);">
+      <div class="dkc-source">Meta + Google + LinkedIn APIs · cada hora</div>
+      <div class="dkc-val" style="color:var(--blue);">—</div>
+      <div class="dkc-label" style="color:var(--blue);">ROAS Consolidado</div>
+      <div class="dkc-sub">Retorno sobre inversión publicitaria · las 3 plataformas</div>
+      <div class="dkc-badge" style="background:var(--blue-soft);color:var(--blue);">Target mes 3: ≥ 3x</div>
+    </div>
+    <div class="dash-kpi-card" style="--accent-color:var(--amber);">
+      <div class="dkc-source">GA4 + Power BI · diario</div>
+      <div class="dkc-val" style="color:var(--amber);">—</div>
+      <div class="dkc-label" style="color:var(--amber);">CPL Promedio (MXN)</div>
+      <div class="dkc-sub">Costo por lead · consolidado Meta + Google + LinkedIn</div>
+      <div class="dkc-badge" style="background:var(--amber-soft);color:var(--amber);">↓ 30% vs mes 1 en mes 3</div>
+    </div>
+  </div>
+
+  <div class="dash-grid" style="margin-bottom:18px;">
+    <div class="dash-kpi-card" style="--accent-color:var(--purple);">
+      <div class="dkc-source">Make + Dynamics · tiempo real</div>
+      <div class="dkc-val" style="color:var(--purple);">— min</div>
+      <div class="dkc-label" style="color:var(--purple);">Velocidad promedio de contacto</div>
+      <div class="dkc-sub">Tiempo entre que el lead llena el form y recibe el WhatsApp</div>
+      <div class="dkc-badge" style="background:var(--purple-soft);color:var(--purple);">Target: &lt; 5 minutos</div>
+    </div>
+    <div class="dash-kpi-card" style="--accent-color:var(--red);">
+      <div class="dkc-source">Segment → Meta Events Manager · diario</div>
+      <div class="dkc-val" style="color:var(--red);">—%</div>
+      <div class="dkc-label" style="color:var(--red);">Match Rate CAPI</div>
+      <div class="dkc-sub">Qué % de conversiones llega correctamente a Meta server-side</div>
+      <div class="dkc-badge" style="background:var(--red-soft);color:var(--red);">Target: ≥ 80%</div>
+    </div>
+    <div class="dash-kpi-card" style="--accent-color:var(--green);">
+      <div class="dkc-source">Bannerbear + HeyGen · acumulado</div>
+      <div class="dkc-val" style="color:var(--green);">—</div>
+      <div class="dkc-label" style="color:var(--green);">Sets de creativos producidos</div>
+      <div class="dkc-sub">Imagen + video + variantes A/B. Sin diseñador ni agencia.</div>
+      <div class="dkc-badge" style="background:var(--green-soft);color:var(--green);">Target: 35+ en 90 días</div>
+    </div>
+  </div>
+
+  <div class="dash-section-label">Performance por plataforma — desglose en tiempo real</div>
+
+  <div class="card" style="margin-bottom:14px;padding:0;overflow:hidden;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);">
+      <div style="padding:18px 20px;border-right:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <span style="font-size:14px;">📣</span>
+          <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--white);">Meta Ads</span>
+          <span class="tc-badge b-red" style="margin-left:auto;">Tiempo real</span>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">Impresiones</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--text);">— / día</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">CTR</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--text);">— % · target ≥2%</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">CPL</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--text);">$— MXN</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">Leads generados</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--red);">— leads</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:0;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">ROAS</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--red);">—x</div>
+        </div>
+      </div>
+      <div style="padding:18px 20px;border-right:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <span style="font-size:14px;">🔍</span>
+          <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--white);">Google Ads</span>
+          <span class="tc-badge b-blue" style="margin-left:auto;">Tiempo real</span>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">Impresiones Search</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--text);">— / día</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">CPC promedio</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--text);">$— MXN</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">Conversiones</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--text);">— / semana</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">Leads PMax</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--blue);">— leads</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:0;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">ROAS PMax</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--blue);">—x</div>
+        </div>
+      </div>
+      <div style="padding:18px 20px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <span style="font-size:14px;">💼</span>
+          <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--white);">LinkedIn Ads</span>
+          <span class="tc-badge b-ms" style="margin-left:auto;">Diario</span>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">Alcance CISO/IT Director</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--text);">— perfiles/día</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">CTR Message Ads</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--text);">—% · target ≥0.5%</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">CPL LinkedIn</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--text);">$— MXN</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:4px;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">Leads Lead Gen Form</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--ms);">— leads</div>
+        </div>
+        <div class="dash-full-row" style="padding:8px 0;border:none;margin-bottom:0;background:transparent;">
+          <div class="dfr-label" style="font-size:11px;">Tasa conv. Lead Gen Form</div>
+          <div class="dfr-val" style="font-size:14px;color:var(--ms);">—%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-section-label">Pipeline SQL — Dynamics Sales integrado en Power BI</div>
+
+  <div class="grid-2" style="margin-bottom:14px;">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);margin-bottom:14px;">Funnel de leads → SQL → Cierre</div>
+      <div class="dash-full-row" style="padding:10px 0;border:none;border-bottom:1px solid var(--border);margin-bottom:0;background:transparent;">
+        <span style="font-size:14px;">📥</span>
+        <div><div class="dfr-label" style="font-size:12px;color:var(--white);">Leads totales captados</div><div class="dfr-sub">Todos los formularios enviados por plataforma</div></div>
+        <div class="dfr-val" style="color:var(--text);font-size:16px;">— total</div>
+      </div>
+      <div class="dash-full-row" style="padding:10px 0;border:none;border-bottom:1px solid var(--border);margin-bottom:0;background:transparent;">
+        <span style="font-size:14px;">🧠</span>
+        <div><div class="dfr-label" style="font-size:12px;color:var(--white);">Clasificados por Claude (Make)</div><div class="dfr-sub">SQL / MQL / Frío en &lt;90 segundos</div></div>
+        <div class="dfr-val" style="color:var(--purple);font-size:16px;">—%</div>
+      </div>
+      <div class="dash-full-row" style="padding:10px 0;border:none;border-bottom:1px solid var(--border);margin-bottom:0;background:transparent;">
+        <span style="font-size:14px;">✅</span>
+        <div><div class="dfr-label" style="font-size:12px;color:var(--white);">SQL activos en Dynamics</div><div class="dfr-sub">Calificados y con seguimiento activo</div></div>
+        <div class="dfr-val" style="color:var(--teal);font-size:16px;">— SQL</div>
+      </div>
+      <div class="dash-full-row" style="padding:10px 0;border:none;background:transparent;">
+        <span style="font-size:14px;">🤝</span>
+        <div><div class="dfr-label" style="font-size:12px;color:var(--white);">En proceso de cierre</div><div class="dfr-sub">Propuesta enviada o reunión agendada</div></div>
+        <div class="dfr-val" style="color:var(--green);font-size:16px;">— deals</div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);margin-bottom:14px;">SQL por fuente de origen</div>
+      <div class="dash-full-row" style="padding:10px 0;border:none;border-bottom:1px solid var(--border);margin-bottom:0;background:transparent;">
+        <span style="font-size:14px;">📣</span>
+        <div><div class="dfr-label" style="font-size:12px;color:var(--white);">Meta Ads (inbound)</div><div class="dfr-sub">Lead Ads + Video Ads + Retargeting</div></div>
+        <div class="dfr-val" style="color:var(--red);font-size:16px;">—</div>
+      </div>
+      <div class="dash-full-row" style="padding:10px 0;border:none;border-bottom:1px solid var(--border);margin-bottom:0;background:transparent;">
+        <span style="font-size:14px;">🔍</span>
+        <div><div class="dfr-label" style="font-size:12px;color:var(--white);">Google Ads (inbound)</div><div class="dfr-sub">Search + Performance Max</div></div>
+        <div class="dfr-val" style="color:var(--blue);font-size:16px;">—</div>
+      </div>
+      <div class="dash-full-row" style="padding:10px 0;border:none;border-bottom:1px solid var(--border);margin-bottom:0;background:transparent;">
+        <span style="font-size:14px;">💼</span>
+        <div><div class="dfr-label" style="font-size:12px;color:var(--white);">LinkedIn Ads (inbound)</div><div class="dfr-sub">Message Ads + Lead Gen Forms</div></div>
+        <div class="dfr-val" style="color:var(--ms);font-size:16px;">—</div>
+      </div>
+      <div class="dash-full-row" style="padding:10px 0;border:none;background:transparent;">
+        <span style="font-size:14px;">🕷️</span>
+        <div><div class="dfr-label" style="font-size:12px;color:var(--white);">Web Scraping (outbound)</div><div class="dfr-sub">PhantomBuster + Apify + Clay (mes 3)</div></div>
+        <div class="dfr-val" style="color:var(--teal);font-size:16px;">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-section-label">Performance de creativos — qué ad set está ganando</div>
+
+  <div class="card" style="margin-bottom:14px;">
+    <div style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);">Ad sets activos por producto · CTR y CPL en tiempo real</div>
+      <span class="tc-badge b-teal">Fuente: Supermetrics + APIs</span>
+    </div>
+    <table class="kpi-table">
+      <thead>
+        <tr>
+          <th>Producto / Ad set</th>
+          <th>Plataforma</th>
+          <th>CTR</th>
+          <th>CPL (MXN)</th>
+          <th>Leads</th>
+          <th>SQL</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><div class="kpi-metric">Fortinet · Ciberseguridad PYME</div></td><td>Meta</td><td style="color:var(--text);">—%</td><td style="color:var(--text);">$—</td><td style="color:var(--text);">—</td><td class="kpi-target">—</td><td><span class="tc-badge b-green">Activo</span></td></tr>
+        <tr><td><div class="kpi-metric">Acronis · Demo Backup 60s</div></td><td>Meta + Google</td><td style="color:var(--text);">—%</td><td style="color:var(--text);">$—</td><td style="color:var(--text);">—</td><td class="kpi-target">—</td><td><span class="tc-badge b-green">Activo</span></td></tr>
+        <tr><td><div class="kpi-metric">3CX · Telefonía IP PYME</div></td><td>Google Search</td><td style="color:var(--text);">—%</td><td style="color:var(--text);">$—</td><td style="color:var(--text);">—</td><td class="kpi-target">—</td><td><span class="tc-badge b-green">Activo</span></td></tr>
+        <tr><td><div class="kpi-metric">Microsoft 365 · Demo IT</div></td><td>LinkedIn</td><td style="color:var(--text);">—%</td><td style="color:var(--text);">$—</td><td style="color:var(--text);">—</td><td class="kpi-target">—</td><td><span class="tc-badge b-green">Activo</span></td></tr>
+        <tr><td><div class="kpi-metric">Fortinet · CISO LinkedIn</div></td><td>LinkedIn</td><td style="color:var(--text);">—%</td><td style="color:var(--text);">$—</td><td style="color:var(--text);">—</td><td class="kpi-target">—</td><td><span class="tc-badge b-amber">Testing</span></td></tr>
+        <tr><td><div class="kpi-metric">Retargeting · Todos productos</div></td><td>Meta</td><td style="color:var(--text);">—%</td><td style="color:var(--text);">$—</td><td style="color:var(--text);">—</td><td class="kpi-target">—</td><td><span class="tc-badge b-blue">Escalando</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note note-teal">
+    <strong>Cómo explicar este dashboard al cliente en una reunión:</strong> "Todo lo que ven en esta pantalla se actualiza solo. Aquí (señalar métricas top) ven cuánto están gastando y cuánto están recuperando en leads calificados. Aquí (señalar tabla de ad sets) pueden ver exactamente qué anuncio está funcionando mejor para cada producto. Y aquí (señalar pipeline SQL) ven cuántos prospectos ya están hablando con su equipo de ventas. Cuando un número baja, el sistema ya está generando un nuevo creativo. Ustedes solo revisan esto el lunes por la mañana y el reporte ya llegó a su correo antes de que lo vean aquí."
+  </div>
+</section>
+
+<!-- ═══════════════ ROADMAP 30/60/90 ═══════════════ -->
+<section id="roadmap" class="section">
+
+<div class="hero" style="margin-bottom:26px;">
+  <div class="hero-tag">Roadmap · 30/60/90 días</div>
+  <div class="hero-title" style="font-size:24px;">De cero SQL a un ecosistema<br>de generación de clientes funcionando solo</div>
+  <div class="hero-sub" style="margin-bottom:0;">Los creativos se producen desde el día 1. Cada mes agrega una capa: primero la base técnica, luego la IA inteligente, luego la prospección activa con web scraping. El stack crece sin reemplazar lo anterior.</div>
+</div>
+
+<!-- ════ MES 1 ════ -->
+<div class="rm-phase">
+  <div class="rm-phase-head">
+    <div class="rm-phase-num" style="color:var(--blue);">01</div>
+    <div class="rm-phase-info">
+      <div class="rm-phase-tag" style="color:var(--blue);">Días 1–30 · Fundación</div>
+      <div class="rm-phase-title">Base técnica + primeros artes + primeros SQL</div>
+      <div class="rm-phase-desc">El ecosistema se instala, los creativos arrancan en la semana 1 y el primer SQL entra a Dynamics antes de terminar la semana 2. Generación de artes activa desde el Día 1.</div>
+    </div>
+  </div>
+
+  <div class="creative-strip" style="border-color:rgba(139,92,246,0.4);">
+    <div class="cs-strip-head" style="background:var(--purple-soft);color:var(--purple);">
+      <span>🎨</span> Generación de artes — Activa desde el Día 1 · Claude → Midjourney → Bannerbear · 20 min/set completo
+    </div>
+    <div class="cs-strip-body">
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--purple);">Claude · Día 1</div>
+        <div class="cs-strip-desc">Escribe copy de cada ad: hook, propuesta de valor, CTA. 3 variantes por producto (Acronis, Fortinet, 3CX, M365).</div>
+      </div>
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--purple);">Midjourney · Día 1</div>
+        <div class="cs-strip-desc">Imagen maestra B2B fotorrealista: sala de servidores, equipo TI, topología de red. 4 variantes en 90 segundos.</div>
+      </div>
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--purple);">Bannerbear · Día 1</div>
+        <div class="cs-strip-desc">Template con variables → exporta automáticamente 1:1, 16:9, 9:16, 4:5 para Meta, LinkedIn y Google Display.</div>
+      </div>
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--purple);">Adobe CC · Semana 2</div>
+        <div class="cs-strip-desc">Animación de logo, motion graphics, corrección de color en piezas premium para LinkedIn. Diferenciador visual.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rm-weeks">
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--blue);background:var(--blue-soft);">Semana 1 · Días 1–7</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Artes mes 1: 4 sets creativos con Claude + Midjourney + Bannerbear</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--blue);"></div>GTM + GA4 instalados con eventos clave en landing</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--amber);"></div>Segment implementado → conectado a Meta CAPI y GA4</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--blue);"></div>Make configurado: webhook Meta Lead Ads → Dynamics</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--ms);"></div>MS Clarity activo en landing desde el día de lanzamiento</div>
+      </div>
+    </div>
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--blue);background:var(--blue-soft);">Semana 2 · Días 8–14</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--red);"></div>Meta Ads + Google Ads + LinkedIn Ads encendidos con artes de semana 1</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Flujo Make: lead → Claude API → WhatsApp personalizado &lt;5 min</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--ms);"></div>Power Automate: SQL en Dynamics → alerta Teams al vendedor</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--teal);"></div>Primer SQL entra a Dynamics esta semana</div>
+      </div>
+    </div>
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--blue);background:var(--blue-soft);">Semana 3 · Días 15–21</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--amber);"></div>Supermetrics conectado → Power BI mostrando Meta + Google + LinkedIn en tiempo real</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Segunda ronda de artes: A/B del copy con 2 variantes por producto</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--ms);"></div>Clarity: primeros heatmaps → ajuste en landing si hay abandono</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--ms);"></div>Copilot: borradores de propuesta para primeros SQL activos</div>
+      </div>
+    </div>
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--blue);background:var(--blue-soft);">Semana 4 · Días 22–30</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--ms);"></div>Reporte ejecutivo día 30: Claude genera análisis → Outlook → director</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--amber);"></div>Definir ganadores creativos: pausar perdedores, escalar budget a ganadores</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Nuevos artes: variantes del ganador con Midjourney + Bannerbear</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--blue);"></div>Configurar HeyGen + ElevenLabs para activar en mes 2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <div class="milestone">
+      <span class="ms-icon">✅</span>
+      <div class="ms-val" style="color:var(--blue);">17–36 SQL</div>
+      <div class="ms-lbl">calificados en Dynamics · primer mes · inbound ads</div>
+    </div>
+    <div class="milestone">
+      <span class="ms-icon">🎨</span>
+      <div class="ms-val" style="color:var(--purple);">10+ artes</div>
+      <div class="ms-lbl">sets de creativos producidos sin diseñador desde el día 1</div>
+    </div>
+    <div class="milestone">
+      <span class="ms-icon">📊</span>
+      <div class="ms-val" style="color:var(--ms);">Power BI activo</div>
+      <div class="ms-lbl">datos de Meta, Google y LinkedIn en tiempo real · automático</div>
+    </div>
+  </div>
+
+  <div class="stitle" style="font-size:10px;">Stack activo en mes 1</div>
+  <div class="stack-row">
+    <div class="stack-pill"><span class="sp-dot"></span>GTM + GA4</div>
+    <div class="stack-pill"><span class="sp-dot"></span>Segment CDP</div>
+    <div class="stack-pill"><span class="sp-dot"></span>Meta + Google + LinkedIn Ads</div>
+    <div class="stack-pill"><span class="sp-dot"></span>Make (orquestador)</div>
+    <div class="stack-pill"><span class="sp-dot"></span>Claude API (Open Claw)</div>
+    <div class="stack-pill"><span class="sp-dot"></span>WhatsApp Cloud API</div>
+    <div class="stack-pill"><span class="sp-dot"></span>Dynamics Sales (M365)</div>
+    <div class="stack-pill"><span class="sp-dot"></span>Power Automate (M365)</div>
+    <div class="stack-pill"><span class="sp-dot"></span>Copilot (M365)</div>
+    <div class="stack-pill"><span class="sp-dot"></span>Power BI + Supermetrics</div>
+    <div class="stack-pill"><span class="sp-dot"></span>MS Clarity (gratis)</div>
+    <div class="stack-pill"><span class="sp-dot"></span>Midjourney + Bannerbear</div>
+    <div class="stack-pill"><span class="sp-dot"></span>Adobe CC</div>
+  </div>
+</div>
+
+<div class="phase-arrow">↓</div>
+
+<!-- ════ MES 2 ════ -->
+<div class="rm-phase">
+  <div class="rm-phase-head">
+    <div class="rm-phase-num" style="color:var(--purple);">02</div>
+    <div class="rm-phase-info">
+      <div class="rm-phase-tag" style="color:var(--purple);">Días 31–60 · Automatización inteligente</div>
+      <div class="rm-phase-title">Video IA + Open Claw scoring + reporting automatizado</div>
+      <div class="rm-phase-desc">El ecosistema ya genera leads. Ahora se profundiza: video ads con avatar IA, scoring inteligente de leads con Claude API, y el pipeline de datos corriendo solo hacia Power BI.</div>
+    </div>
+  </div>
+
+  <div class="creative-strip" style="border-color:rgba(139,92,246,0.4);">
+    <div class="cs-strip-head" style="background:var(--purple-soft);color:var(--purple);">
+      <span>🎨</span> Generación de artes — Video IA activado · Claude → ElevenLabs → HeyGen → Runway → Captions.ai · &lt;2 horas/video
+    </div>
+    <div class="cs-strip-body">
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--purple);">Claude · scripts de video</div>
+        <div class="cs-strip-desc">Escribe 4 scripts de 30–60 segundos: uno por producto. Hook + problema + solución + CTA. 10 min/script.</div>
+      </div>
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--teal);">ElevenLabs · voz IA</div>
+        <div class="cs-strip-desc">Clona la voz del vocero del MSP o usa voz profesional español MX. Audio .mp3 en 2 minutos.</div>
+      </div>
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--green);">HeyGen · avatar video</div>
+        <div class="cs-strip-desc">Avatar IA habla el script con la voz clonada. Video .mp4 en 10 minutos. Sin estudio ni grabación.</div>
+      </div>
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--blue);">Runway ML + Captions.ai</div>
+        <div class="cs-strip-desc">B-roll generado IA + subtítulos automáticos. Aumenta retención 40%+. Lista para pautar.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rm-weeks">
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--purple);background:var(--purple-soft);">Semana 5 · Días 31–37</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Nuevos artes mes 2: 4 sets más variantes A/B con datos de mes 1</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Claude escribe 4 scripts de video: Acronis, Fortinet, 3CX, M365</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--teal);"></div>ElevenLabs: clonar voz o seleccionar voz profesional MX</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--green);"></div>HeyGen: primeros 2 videos de avatar listos para pautar</div>
+      </div>
+    </div>
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--purple);background:var(--purple-soft);">Semana 6 · Días 38–44</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--blue);"></div>Video ads encendidos en Meta y LinkedIn con los 2 primeros videos</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Open Claw activo en Make: Claude clasifica leads como JSON en tiempo real</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--ms);"></div>Reporte automático lunes 8am: Supermetrics → Power BI → Claude → Outlook</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>2 videos adicionales: 3CX y M365 listos</div>
+      </div>
+    </div>
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--purple);background:var(--purple-soft);">Semana 7 · Días 45–51</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--amber);"></div>A/B: video vs imagen en mismo segmento → qué formato convierte más</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--ms);"></div>Clarity: análisis de 3 semanas → ajuste definitivo de landing</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Nuevos artes: 3 sets adicionales con hooks probados en semanas 5–6</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--ms);"></div>Copilot: secuencias de email para nurturing de MQL en Dynamics</div>
+      </div>
+    </div>
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--purple);background:var(--purple-soft);">Semana 8 · Días 52–60</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--ms);"></div>Reporte día 60: comparativa mes 1 vs mes 2 · CPL, ROAS, SQL, creativos</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Definir ganadores: pausar creativos perdedores, escalar budget ganadores</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--teal);"></div>Configurar PhantomBuster + Clay para activar scraping en semana 9</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Nuevos artes mes 2: sets adicionales con aprendizajes del A/B</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <div class="milestone">
+      <span class="ms-icon">✅</span>
+      <div class="ms-val" style="color:var(--purple);">32–59 SQL</div>
+      <div class="ms-lbl">en Dynamics mes 2 · Claude clasifica automáticamente SQL/MQL/Frío</div>
+    </div>
+    <div class="milestone">
+      <span class="ms-icon">🎬</span>
+      <div class="ms-val" style="color:var(--green);">4+ videos</div>
+      <div class="ms-lbl">producidos con IA · activos como video ads en Meta, LinkedIn, Google</div>
+    </div>
+    <div class="milestone">
+      <span class="ms-icon">🎨</span>
+      <div class="ms-val" style="color:var(--amber);">20+ artes</div>
+      <div class="ms-lbl">sets activos acumulados entre imágenes y videos</div>
+    </div>
+  </div>
+
+  <div class="stitle" style="font-size:10px;">Stack nuevo que se activa en mes 2</div>
+  <div class="stack-row">
+    <div class="stack-pill"><span class="sp-dot"></span>Todo el stack del mes 1</div>
+    <div class="stack-pill new-pill"><span class="sp-dot"></span>ElevenLabs (voz IA)</div>
+    <div class="stack-pill new-pill"><span class="sp-dot"></span>HeyGen (avatar video IA)</div>
+    <div class="stack-pill new-pill"><span class="sp-dot"></span>Runway ML (B-roll IA)</div>
+    <div class="stack-pill new-pill"><span class="sp-dot"></span>Captions.ai (subtítulos auto)</div>
+    <div class="stack-pill new-pill"><span class="sp-dot"></span>Open Claw activo en Make</div>
+  </div>
+</div>
+
+<div class="phase-arrow">↓</div>
+
+<!-- ════ MES 3 ════ -->
+<div class="rm-phase">
+  <div class="rm-phase-head">
+    <div class="rm-phase-num" style="color:var(--teal);">03</div>
+    <div class="rm-phase-info">
+      <div class="rm-phase-tag" style="color:var(--teal);">Días 61–90 · Escala y prospección activa</div>
+      <div class="rm-phase-title">Web scraping + video semi-automatizado + scorecard de planta</div>
+      <div class="rm-phase-desc">El sistema ya genera leads inbound. Ahora también prospecta outbound: PhantomBuster raspa CISOs de LinkedIn, Apify raspa CompraNet, Clay los enriquece, Claude los califica. Doble flujo de SQL.</div>
+    </div>
+  </div>
+
+  <div class="creative-strip" style="border-color:rgba(46,196,169,0.4);">
+    <div class="cs-strip-head" style="background:var(--teal-soft);color:var(--teal);">
+      <span>🎨</span> Generación de artes — Escala + Make orquesta el pipeline de video automáticamente
+    </div>
+    <div class="cs-strip-body">
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--teal);">Pipeline semi-automático</div>
+        <div class="cs-strip-desc">Make detecta ad set con ROAS bajo → Claude genera script → ElevenLabs → HeyGen → WA notifica "video listo".</div>
+      </div>
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--teal);">A/B sistematizado</div>
+        <div class="cs-strip-desc">MS Clarity detecta abandono en landing A → Claude redacta variante B → Bannerbear publica → comparar conversión.</div>
+      </div>
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--teal);">Creativos por segmento</div>
+        <div class="cs-strip-desc">Clay identifica tech stack del prospecto → Claude personaliza el ad por industria → Midjourney ajusta imagen. Creativos a medida.</div>
+      </div>
+      <div class="cs-strip-item">
+        <div class="cs-strip-tool" style="color:var(--teal);">Blender (si el tiempo lo permite)</div>
+        <div class="cs-strip-desc">Renders 3D del hardware Fortinet o topología de red protegida. Diferenciador visual de alto impacto en LinkedIn.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rm-weeks">
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--teal);background:var(--teal-soft);">Semana 9 · Días 61–67</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--teal);"></div>PhantomBuster activo: 50 CISOs/IT Directors de LinkedIn → Make → Clay → Dynamics</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--teal);"></div>Apify: licitaciones CompraNet ciberseguridad → Claude draft propuesta → equipo revisa</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>A/B semana 9: creativos personalizados por industria con Clay + Claude</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--ms);"></div>Sales Navigator: DM automático a SQL calificados por Claude</div>
+      </div>
+    </div>
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--teal);background:var(--teal-soft);">Semana 10 · Días 68–74</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Make automatiza pipeline video: ad set bajo ROAS → Claude → ElevenLabs → HeyGen</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--amber);"></div>Power BI: vista comparativa mes 1 vs mes 2 vs acumulado semana 9–10</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>A/B semana 10: video vs imagen en mismo segmento → definir formato ganador</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--teal);"></div>Nuevos artes: creativos personalizados por industria para cada segmento scrapeado</div>
+      </div>
+    </div>
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--teal);background:var(--teal-soft);">Semana 11 · Días 75–81</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--teal);"></div>Segunda ronda PhantomBuster: nuevo segmento (finanzas o manufactura)</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--ms);"></div>Dynamics nurturing: secuencia email a MQL → Copilot redacta variantes</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--amber);"></div>Clarity + GA4: landing optimizada con 3 meses de datos reales de comportamiento</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>A/B semana 11: nuevo hook en video Fortinet basado en datos de mes 2</div>
+      </div>
+    </div>
+    <div class="rm-week">
+      <div class="rm-week-head" style="color:var(--teal);background:var(--teal-soft);">Semana 12 · Días 82–90</div>
+      <div class="rm-week-body">
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--teal);"></div>Scorecard día 90: ROAS, CAC, velocidad SQL, creativos — presentación de planta</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--amber);"></div>Reporte ejecutivo final: 3 meses de datos → Claude genera análisis → Outlook</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--purple);"></div>Propuesta de escala: presupuesto, nuevos segmentos, estrategia mes 4–6</div>
+        <div class="rm-week-item"><div class="rm-week-item-dot" style="background:var(--teal);"></div>Ecosistema documentado y replicable: manual de flujos Make + prompts Claude</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <div class="milestone">
+      <span class="ms-icon">🔍</span>
+      <div class="ms-val" style="color:var(--teal);">70–112 SQL</div>
+      <div class="ms-lbl">generados en mes 3 · inbound (ads) + outbound (scraping)</div>
+    </div>
+    <div class="milestone">
+      <span class="ms-icon">🎨</span>
+      <div class="ms-val" style="color:var(--purple);">35+ artes</div>
+      <div class="ms-lbl">sets acumulados en 90 días · imágenes + videos + variantes</div>
+    </div>
+    <div class="milestone">
+      <span class="ms-icon">🤝</span>
+      <div class="ms-val" style="color:var(--teal);">Planta</div>
+      <div class="ms-lbl">scorecard validado · ecosistema corriendo solo · replicable</div>
+    </div>
+  </div>
+
+  <div class="stitle" style="font-size:10px;">Stack nuevo que se activa en mes 3</div>
+  <div class="stack-row">
+    <div class="stack-pill"><span class="sp-dot"></span>Todo el stack del mes 1 y 2</div>
+    <div class="stack-pill new-pill"><span class="sp-dot"></span>PhantomBuster (scraping LinkedIn)</div>
+    <div class="stack-pill new-pill"><span class="sp-dot"></span>Clay (enriquecimiento leads)</div>
+    <div class="stack-pill new-pill"><span class="sp-dot"></span>Apify (directorios + CompraNet)</div>
+    <div class="stack-pill new-pill"><span class="sp-dot"></span>Pipeline video semi-automático (Make)</div>
+    <div class="stack-pill new-pill"><span class="sp-dot"></span>Blender (si aplica)</div>
+  </div>
+</div>
+
+<!-- RESUMEN FINAL -->
+<div class="stitle">Lo que queda al final de 90 días</div>
+<div class="card" style="margin-bottom:0;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;">Creativos producidos</div>
+      <div style="font-size:12px;color:var(--muted);">35+ sets entre imágenes, videos y variantes. Sin diseñador. Sin agencia. Producción continua desde el día 1.</div>
+    </div>
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin-bottom:8px;">Flujos automatizados</div>
+      <div style="font-size:12px;color:var(--muted);">Lead → Claude → WhatsApp → Dynamics en &lt;5 min. Reporte ejecutivo todos los lunes. Video nuevo cuando el ROAS baja. Todo en M365.</div>
+    </div>
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;">Doble fuente de SQL</div>
+      <div style="font-size:12px;color:var(--muted);">Inbound: ads de Meta, Google y LinkedIn. Outbound: PhantomBuster + Clay + Apify + Sales Navigator. Los leads llegan sin depender de un solo canal.</div>
+    </div>
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;">Stack documentado</div>
+      <div style="font-size:12px;color:var(--muted);">Manual de flujos Make, biblioteca de prompts Claude, templates Bannerbear. Ecosistema replicable y escalable sin el arquitecto presente.</div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
